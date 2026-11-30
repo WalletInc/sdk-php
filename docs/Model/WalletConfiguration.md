@@ -7,6 +7,11 @@ Name | Type | Description | Notes
 **header_background_color** | **mixed** |  |
 **header_button_color** | **mixed** |  |
 **header_style** | [**\OpenAPI\Client\Model\WTWalletHeaderStyle**](WTWalletHeaderStyle.md) |  | [optional]
+**page_background_color** | **mixed** |  | [optional]
+**card_background_color** | **mixed** |  | [optional]
+**card_text_color** | **mixed** |  | [optional]
+**accent_color** | **mixed** |  | [optional]
+**corner_style** | [**\OpenAPI\Client\Model\WTWalletCornerStyle**](WTWalletCornerStyle.md) |  | [optional]
 **left_menu_header_background_color** | **mixed** |  |
 **left_menu_header_font_color** | **mixed** |  |
 **left_menu_section_background_color** | **mixed** |  |

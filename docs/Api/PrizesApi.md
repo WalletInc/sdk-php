@@ -6,10 +6,11 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 | ------------- | ------------- | ------------- |
 | [**archiveAdvertisementCredit()**](PrizesApi.md#archiveAdvertisementCredit) | **DELETE** /v2/payment/advertisementCredit/{id} | Archive Prize |
 | [**createAdvertisementCredit()**](PrizesApi.md#createAdvertisementCredit) | **POST** /v2/payment/advertisementCredit | Create Prize |
-| [**createPrizePromotion()**](PrizesApi.md#createPrizePromotion) | **POST** /v2/prizePromotions | Create a prize-game promotion Creates one instant-win promotion for the authenticated merchant. Guardrails enforced: purchase-independent trigger only, odds within (0,1], currency-valued prizes belonging to the merchant, total prize-pool value above $500 requires registration attestation, minimum age 18, and only one live promotion per game type. |
+| [**createPrizePromotion()**](PrizesApi.md#createPrizePromotion) | **POST** /v2/prizePromotions | Create a prize-game promotion Creates one instant-win promotion for the authenticated merchant. Every play wins one of its items, picked by the item odds (which add up to 100%). Guardrails enforced: purchase-independent trigger only; items are claimable things, never cash, credit, gift cards or restricted products; a prize pool over $500 needs the registration attestation, and over $5,000 Florida and New York registration or exclusion; minimum age 18; and one live promotion per game type. |
 | [**fetchAdvertisementCreditById()**](PrizesApi.md#fetchAdvertisementCreditById) | **GET** /v2/payment/advertisementCredit/{id} | Get Prize |
 | [**fetchAdvertisementCreditScans()**](PrizesApi.md#fetchAdvertisementCreditScans) | **GET** /v2/payment/advertisementCredit/scans/{id} | Get Prizes awarded |
 | [**fetchAllAdvertisementCredits()**](PrizesApi.md#fetchAllAdvertisementCredits) | **GET** /v2/payment/advertisementCredit/all | Get all Prizes |
+| [**fetchPrizeItemRules()**](PrizesApi.md#fetchPrizeItemRules) | **GET** /prizePromotions/itemRules | The rules a prize-game item must meet The label length limit, the claim-terms length limit, and the word lists a label may not use: words that read as cash or credit, and words naming alcohol, tobacco, vaping or cannabis products. Every create is checked against the same rules. |
 | [**fetchPrizePromotions()**](PrizesApi.md#fetchPrizePromotions) | **GET** /v2/prizePromotions/all | List the merchant&#39;s prize-game promotions |
 | [**restoreAdvertisementCredit()**](PrizesApi.md#restoreAdvertisementCredit) | **PATCH** /v2/payment/advertisementCredit/{id} | Restore Prize |
 | [**updateAdvertisementCredit()**](PrizesApi.md#updateAdvertisementCredit) | **PUT** /v2/payment/advertisementCredit/{id} | Update Prize |
@@ -142,7 +143,7 @@ try {
 createPrizePromotion($wt_prize_promotion_create_params): \OpenAPI\Client\Model\WTPrizePromotion
 ```
 
-Create a prize-game promotion Creates one instant-win promotion for the authenticated merchant. Guardrails enforced: purchase-independent trigger only, odds within (0,1], currency-valued prizes belonging to the merchant, total prize-pool value above $500 requires registration attestation, minimum age 18, and only one live promotion per game type.
+Create a prize-game promotion Creates one instant-win promotion for the authenticated merchant. Every play wins one of its items, picked by the item odds (which add up to 100%). Guardrails enforced: purchase-independent trigger only; items are claimable things, never cash, credit, gift cards or restricted products; a prize pool over $500 needs the registration attestation, and over $5,000 Florida and New York registration or exclusion; minimum age 18; and one live promotion per game type.
 
 ### Example
 
@@ -362,6 +363,63 @@ try {
 ### Return type
 
 [**\OpenAPI\Client\Model\WTAdvertisementCredit[]**](../Model/WTAdvertisementCredit.md)
+
+### Authorization
+
+[api_token](../../README.md#api_token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `fetchPrizeItemRules()`
+
+```php
+fetchPrizeItemRules(): \OpenAPI\Client\Model\WTPrizeItemRules
+```
+
+The rules a prize-game item must meet The label length limit, the claim-terms length limit, and the word lists a label may not use: words that read as cash or credit, and words naming alcohol, tobacco, vaping or cannabis products. Every create is checked against the same rules.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_token
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('access-token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('access-token', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\PrizesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->fetchPrizeItemRules();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PrizesApi->fetchPrizeItemRules: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\OpenAPI\Client\Model\WTPrizeItemRules**](../Model/WTPrizeItemRules.md)
 
 ### Authorization
 

@@ -562,6 +562,8 @@ docs/Model/WTPosMachineCreateParams.md
 docs/Model/WTPosMachineUpdateParams.md
 docs/Model/WTPrivacyRequestChannel.md
 docs/Model/WTPrizeGameActivePromotion.md
+docs/Model/WTPrizeGameActiveRequest.md
+docs/Model/WTPrizeGameItem.md
 docs/Model/WTPrizeGamePlayLimitPeriod.md
 docs/Model/WTPrizeGamePlayRequest.md
 docs/Model/WTPrizeGamePlayResult.md
@@ -569,8 +571,12 @@ docs/Model/WTPrizeGamePlayResultOutcome.md
 docs/Model/WTPrizeGamePlayResultPrize.md
 docs/Model/WTPrizeGameTrigger.md
 docs/Model/WTPrizeGameType.md
+docs/Model/WTPrizeItemRules.md
 docs/Model/WTPrizePromotion.md
 docs/Model/WTPrizePromotionCreateParams.md
+docs/Model/WTPrizePromotionItem.md
+docs/Model/WTPrizePromotionItemCreateParams.md
+docs/Model/WTPrizePromotionLargePoolStates.md
 docs/Model/WTPrizePromotionPrizeTier.md
 docs/Model/WTPrizePromotionUpdateParams.md
 docs/Model/WTProductCreateParams.md
@@ -676,6 +682,7 @@ docs/Model/WTWalletConfigurationSaveWalletRecordDonationLabel.md
 docs/Model/WTWalletConfigurationSaveWalletRecordGooglePassStyle.md
 docs/Model/WTWalletConfigurationSaveWalletRecordPassBrandKit.md
 docs/Model/WTWalletConfigurationSaveWalletRecordSmsOptInSourceID.md
+docs/Model/WTWalletCornerStyle.md
 docs/Model/WTWalletHeaderStyle.md
 docs/Model/WTWalletItemRedemption.md
 docs/Model/WTWalletObjectPrefixCounts.md
@@ -1262,6 +1269,8 @@ lib/Model/WTPosMachineCreateParams.php
 lib/Model/WTPosMachineUpdateParams.php
 lib/Model/WTPrivacyRequestChannel.php
 lib/Model/WTPrizeGameActivePromotion.php
+lib/Model/WTPrizeGameActiveRequest.php
+lib/Model/WTPrizeGameItem.php
 lib/Model/WTPrizeGamePlayLimitPeriod.php
 lib/Model/WTPrizeGamePlayRequest.php
 lib/Model/WTPrizeGamePlayResult.php
@@ -1269,8 +1278,12 @@ lib/Model/WTPrizeGamePlayResultOutcome.php
 lib/Model/WTPrizeGamePlayResultPrize.php
 lib/Model/WTPrizeGameTrigger.php
 lib/Model/WTPrizeGameType.php
+lib/Model/WTPrizeItemRules.php
 lib/Model/WTPrizePromotion.php
 lib/Model/WTPrizePromotionCreateParams.php
+lib/Model/WTPrizePromotionItem.php
+lib/Model/WTPrizePromotionItemCreateParams.php
+lib/Model/WTPrizePromotionLargePoolStates.php
 lib/Model/WTPrizePromotionPrizeTier.php
 lib/Model/WTPrizePromotionUpdateParams.php
 lib/Model/WTProductCreateParams.php
@@ -1376,6 +1389,7 @@ lib/Model/WTWalletConfigurationSaveWalletRecordDonationLabel.php
 lib/Model/WTWalletConfigurationSaveWalletRecordGooglePassStyle.php
 lib/Model/WTWalletConfigurationSaveWalletRecordPassBrandKit.php
 lib/Model/WTWalletConfigurationSaveWalletRecordSmsOptInSourceID.php
+lib/Model/WTWalletCornerStyle.php
 lib/Model/WTWalletHeaderStyle.php
 lib/Model/WTWalletItemRedemption.php
 lib/Model/WTWalletObjectPrefixCounts.php
@@ -1959,6 +1973,8 @@ test/Model/WTPosMachineTest.php
 test/Model/WTPosMachineUpdateParamsTest.php
 test/Model/WTPrivacyRequestChannelTest.php
 test/Model/WTPrizeGameActivePromotionTest.php
+test/Model/WTPrizeGameActiveRequestTest.php
+test/Model/WTPrizeGameItemTest.php
 test/Model/WTPrizeGamePlayLimitPeriodTest.php
 test/Model/WTPrizeGamePlayRequestTest.php
 test/Model/WTPrizeGamePlayResultOutcomeTest.php
@@ -1966,7 +1982,11 @@ test/Model/WTPrizeGamePlayResultPrizeTest.php
 test/Model/WTPrizeGamePlayResultTest.php
 test/Model/WTPrizeGameTriggerTest.php
 test/Model/WTPrizeGameTypeTest.php
+test/Model/WTPrizeItemRulesTest.php
 test/Model/WTPrizePromotionCreateParamsTest.php
+test/Model/WTPrizePromotionItemCreateParamsTest.php
+test/Model/WTPrizePromotionItemTest.php
+test/Model/WTPrizePromotionLargePoolStatesTest.php
 test/Model/WTPrizePromotionPrizeTierTest.php
 test/Model/WTPrizePromotionTest.php
 test/Model/WTPrizePromotionUpdateParamsTest.php
@@ -2073,6 +2093,7 @@ test/Model/WTWalletConfigurationSaveWalletRecordGooglePassStyleTest.php
 test/Model/WTWalletConfigurationSaveWalletRecordPassBrandKitTest.php
 test/Model/WTWalletConfigurationSaveWalletRecordSmsOptInSourceIDTest.php
 test/Model/WTWalletConfigurationSaveWalletRecordTest.php
+test/Model/WTWalletCornerStyleTest.php
 test/Model/WTWalletHeaderStyleTest.php
 test/Model/WTWalletItemRedemptionTest.php
 test/Model/WTWalletObjectPrefixCountsTest.php
