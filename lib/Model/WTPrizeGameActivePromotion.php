@@ -13,7 +13,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T03:13:19.888Z
+ * Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T18:24:32.497Z
  *
  * The version of the OpenAPI document: 2.69.1
  * Contact: development@wallet.inc
@@ -80,7 +80,9 @@ class WTPrizeGameActivePromotion implements ModelInterface, ArrayAccess, \JsonSe
         'prizes' => 'mixed',
         'items' => 'mixed',
         'excluded_states' => 'mixed',
-        'no_purchase_necessary' => 'mixed'
+        'no_purchase_necessary' => 'mixed',
+        'state' => '\OpenAPI\Client\Model\WTPrizeGameState',
+        'placement' => '\OpenAPI\Client\Model\WTPrizeGamePlacement'
     ];
 
     /**
@@ -113,7 +115,9 @@ class WTPrizeGameActivePromotion implements ModelInterface, ArrayAccess, \JsonSe
         'prizes' => null,
         'items' => null,
         'excluded_states' => null,
-        'no_purchase_necessary' => null
+        'no_purchase_necessary' => null,
+        'state' => null,
+        'placement' => null
     ];
 
     /**
@@ -144,7 +148,9 @@ class WTPrizeGameActivePromotion implements ModelInterface, ArrayAccess, \JsonSe
         'prizes' => true,
         'items' => true,
         'excluded_states' => true,
-        'no_purchase_necessary' => true
+        'no_purchase_necessary' => true,
+        'state' => false,
+        'placement' => false
     ];
 
     /**
@@ -255,7 +261,9 @@ class WTPrizeGameActivePromotion implements ModelInterface, ArrayAccess, \JsonSe
         'prizes' => 'prizes',
         'items' => 'items',
         'excluded_states' => 'excludedStates',
-        'no_purchase_necessary' => 'noPurchaseNecessary'
+        'no_purchase_necessary' => 'noPurchaseNecessary',
+        'state' => 'state',
+        'placement' => 'placement'
     ];
 
     /**
@@ -286,7 +294,9 @@ class WTPrizeGameActivePromotion implements ModelInterface, ArrayAccess, \JsonSe
         'prizes' => 'setPrizes',
         'items' => 'setItems',
         'excluded_states' => 'setExcludedStates',
-        'no_purchase_necessary' => 'setNoPurchaseNecessary'
+        'no_purchase_necessary' => 'setNoPurchaseNecessary',
+        'state' => 'setState',
+        'placement' => 'setPlacement'
     ];
 
     /**
@@ -317,7 +327,9 @@ class WTPrizeGameActivePromotion implements ModelInterface, ArrayAccess, \JsonSe
         'prizes' => 'getPrizes',
         'items' => 'getItems',
         'excluded_states' => 'getExcludedStates',
-        'no_purchase_necessary' => 'getNoPurchaseNecessary'
+        'no_purchase_necessary' => 'getNoPurchaseNecessary',
+        'state' => 'getState',
+        'placement' => 'getPlacement'
     ];
 
     /**
@@ -400,6 +412,8 @@ class WTPrizeGameActivePromotion implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('items', $data ?? [], null);
         $this->setIfExists('excluded_states', $data ?? [], null);
         $this->setIfExists('no_purchase_necessary', $data ?? [], null);
+        $this->setIfExists('state', $data ?? [], null);
+        $this->setIfExists('placement', $data ?? [], null);
     }
 
     /**
@@ -1204,6 +1218,60 @@ class WTPrizeGameActivePromotion implements ModelInterface, ArrayAccess, \JsonSe
             }
         }
         $this->container['no_purchase_necessary'] = $no_purchase_necessary;
+
+        return $this;
+    }
+
+    /**
+     * Gets state
+     *
+     * @return \OpenAPI\Client\Model\WTPrizeGameState|null
+     */
+    public function getState()
+    {
+        return $this->container['state'];
+    }
+
+    /**
+     * Sets state
+     *
+     * @param \OpenAPI\Client\Model\WTPrizeGameState|null $state state
+     *
+     * @return self
+     */
+    public function setState($state)
+    {
+        if (is_null($state)) {
+            throw new \InvalidArgumentException('non-nullable state cannot be null');
+        }
+        $this->container['state'] = $state;
+
+        return $this;
+    }
+
+    /**
+     * Gets placement
+     *
+     * @return \OpenAPI\Client\Model\WTPrizeGamePlacement|null
+     */
+    public function getPlacement()
+    {
+        return $this->container['placement'];
+    }
+
+    /**
+     * Sets placement
+     *
+     * @param \OpenAPI\Client\Model\WTPrizeGamePlacement|null $placement placement
+     *
+     * @return self
+     */
+    public function setPlacement($placement)
+    {
+        if (is_null($placement)) {
+            throw new \InvalidArgumentException('non-nullable placement cannot be null');
+        }
+        $this->container['placement'] = $placement;
 
         return $this;
     }

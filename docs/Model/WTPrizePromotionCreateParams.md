@@ -24,5 +24,6 @@ Name | Type | Description | Notes
 **registration_attested** | **mixed** |  | [optional]
 **large_pool_states** | [**\OpenAPI\Client\Model\WTPrizePromotionLargePoolStates**](WTPrizePromotionLargePoolStates.md) |  | [optional]
 **florida_new_york_registration_attested** | **mixed** |  | [optional]
+**placement** | [**\OpenAPI\Client\Model\WTPrizeGamePlacement**](WTPrizeGamePlacement.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

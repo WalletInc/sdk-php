@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **registration_attested** | **mixed** |  | [optional]
 **large_pool_states** | [**\OpenAPI\Client\Model\WTPrizePromotionLargePoolStates**](WTPrizePromotionLargePoolStates.md) |  | [optional]
 **florida_new_york_registration_attested** | **mixed** |  | [optional]
+**placement** | [**\OpenAPI\Client\Model\WTPrizeGamePlacement**](WTPrizeGamePlacement.md) |  | [optional]
 **id** | **mixed** |  |
 **excluded_states** | **mixed** |  | [optional]
 **sponsor_terms_accepted_at** | **mixed** |  | [optional]

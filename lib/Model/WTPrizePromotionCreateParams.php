@@ -13,7 +13,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T03:13:19.888Z
+ * Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T18:24:32.497Z
  *
  * The version of the OpenAPI document: 2.69.1
  * Contact: development@wallet.inc
@@ -77,7 +77,8 @@ class WTPrizePromotionCreateParams implements ModelInterface, ArrayAccess, \Json
         'minimum_age' => 'mixed',
         'registration_attested' => 'mixed',
         'large_pool_states' => '\OpenAPI\Client\Model\WTPrizePromotionLargePoolStates',
-        'florida_new_york_registration_attested' => 'mixed'
+        'florida_new_york_registration_attested' => 'mixed',
+        'placement' => '\OpenAPI\Client\Model\WTPrizeGamePlacement'
     ];
 
     /**
@@ -107,7 +108,8 @@ class WTPrizePromotionCreateParams implements ModelInterface, ArrayAccess, \Json
         'minimum_age' => 'int32',
         'registration_attested' => null,
         'large_pool_states' => null,
-        'florida_new_york_registration_attested' => null
+        'florida_new_york_registration_attested' => null,
+        'placement' => null
     ];
 
     /**
@@ -135,7 +137,8 @@ class WTPrizePromotionCreateParams implements ModelInterface, ArrayAccess, \Json
         'minimum_age' => true,
         'registration_attested' => true,
         'large_pool_states' => false,
-        'florida_new_york_registration_attested' => true
+        'florida_new_york_registration_attested' => true,
+        'placement' => false
     ];
 
     /**
@@ -243,7 +246,8 @@ class WTPrizePromotionCreateParams implements ModelInterface, ArrayAccess, \Json
         'minimum_age' => 'minimumAge',
         'registration_attested' => 'registrationAttested',
         'large_pool_states' => 'largePoolStates',
-        'florida_new_york_registration_attested' => 'floridaNewYorkRegistrationAttested'
+        'florida_new_york_registration_attested' => 'floridaNewYorkRegistrationAttested',
+        'placement' => 'placement'
     ];
 
     /**
@@ -271,7 +275,8 @@ class WTPrizePromotionCreateParams implements ModelInterface, ArrayAccess, \Json
         'minimum_age' => 'setMinimumAge',
         'registration_attested' => 'setRegistrationAttested',
         'large_pool_states' => 'setLargePoolStates',
-        'florida_new_york_registration_attested' => 'setFloridaNewYorkRegistrationAttested'
+        'florida_new_york_registration_attested' => 'setFloridaNewYorkRegistrationAttested',
+        'placement' => 'setPlacement'
     ];
 
     /**
@@ -299,7 +304,8 @@ class WTPrizePromotionCreateParams implements ModelInterface, ArrayAccess, \Json
         'minimum_age' => 'getMinimumAge',
         'registration_attested' => 'getRegistrationAttested',
         'large_pool_states' => 'getLargePoolStates',
-        'florida_new_york_registration_attested' => 'getFloridaNewYorkRegistrationAttested'
+        'florida_new_york_registration_attested' => 'getFloridaNewYorkRegistrationAttested',
+        'placement' => 'getPlacement'
     ];
 
     /**
@@ -379,6 +385,7 @@ class WTPrizePromotionCreateParams implements ModelInterface, ArrayAccess, \Json
         $this->setIfExists('registration_attested', $data ?? [], null);
         $this->setIfExists('large_pool_states', $data ?? [], null);
         $this->setIfExists('florida_new_york_registration_attested', $data ?? [], null);
+        $this->setIfExists('placement', $data ?? [], null);
     }
 
     /**
@@ -1151,6 +1158,33 @@ class WTPrizePromotionCreateParams implements ModelInterface, ArrayAccess, \Json
             }
         }
         $this->container['florida_new_york_registration_attested'] = $florida_new_york_registration_attested;
+
+        return $this;
+    }
+
+    /**
+     * Gets placement
+     *
+     * @return \OpenAPI\Client\Model\WTPrizeGamePlacement|null
+     */
+    public function getPlacement()
+    {
+        return $this->container['placement'];
+    }
+
+    /**
+     * Sets placement
+     *
+     * @param \OpenAPI\Client\Model\WTPrizeGamePlacement|null $placement placement
+     *
+     * @return self
+     */
+    public function setPlacement($placement)
+    {
+        if (is_null($placement)) {
+            throw new \InvalidArgumentException('non-nullable placement cannot be null');
+        }
+        $this->container['placement'] = $placement;
 
         return $this;
     }

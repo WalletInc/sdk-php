@@ -13,7 +13,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T03:13:19.888Z
+ * Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T18:24:32.497Z
  *
  * The version of the OpenAPI document: 2.69.1
  * Contact: development@wallet.inc
@@ -59,6 +59,7 @@ class WTPrizePromotionUpdateParams implements ModelInterface, ArrayAccess, \Json
       */
     protected static $openAPITypes = [
         'is_active' => 'mixed',
+        'placement' => '\OpenAPI\Client\Model\WTPrizeGamePlacement',
         'end_date' => 'mixed'
     ];
 
@@ -71,6 +72,7 @@ class WTPrizePromotionUpdateParams implements ModelInterface, ArrayAccess, \Json
       */
     protected static $openAPIFormats = [
         'is_active' => null,
+        'placement' => null,
         'end_date' => 'date-time'
     ];
 
@@ -81,6 +83,7 @@ class WTPrizePromotionUpdateParams implements ModelInterface, ArrayAccess, \Json
       */
     protected static array $openAPINullables = [
         'is_active' => true,
+        'placement' => false,
         'end_date' => true
     ];
 
@@ -171,6 +174,7 @@ class WTPrizePromotionUpdateParams implements ModelInterface, ArrayAccess, \Json
      */
     protected static $attributeMap = [
         'is_active' => 'isActive',
+        'placement' => 'placement',
         'end_date' => 'endDate'
     ];
 
@@ -181,6 +185,7 @@ class WTPrizePromotionUpdateParams implements ModelInterface, ArrayAccess, \Json
      */
     protected static $setters = [
         'is_active' => 'setIsActive',
+        'placement' => 'setPlacement',
         'end_date' => 'setEndDate'
     ];
 
@@ -191,6 +196,7 @@ class WTPrizePromotionUpdateParams implements ModelInterface, ArrayAccess, \Json
      */
     protected static $getters = [
         'is_active' => 'getIsActive',
+        'placement' => 'getPlacement',
         'end_date' => 'getEndDate'
     ];
 
@@ -252,6 +258,7 @@ class WTPrizePromotionUpdateParams implements ModelInterface, ArrayAccess, \Json
     public function __construct(array $data = null)
     {
         $this->setIfExists('is_active', $data ?? [], null);
+        $this->setIfExists('placement', $data ?? [], null);
         $this->setIfExists('end_date', $data ?? [], null);
     }
 
@@ -327,6 +334,33 @@ class WTPrizePromotionUpdateParams implements ModelInterface, ArrayAccess, \Json
             }
         }
         $this->container['is_active'] = $is_active;
+
+        return $this;
+    }
+
+    /**
+     * Gets placement
+     *
+     * @return \OpenAPI\Client\Model\WTPrizeGamePlacement|null
+     */
+    public function getPlacement()
+    {
+        return $this->container['placement'];
+    }
+
+    /**
+     * Sets placement
+     *
+     * @param \OpenAPI\Client\Model\WTPrizeGamePlacement|null $placement placement
+     *
+     * @return self
+     */
+    public function setPlacement($placement)
+    {
+        if (is_null($placement)) {
+            throw new \InvalidArgumentException('non-nullable placement cannot be null');
+        }
+        $this->container['placement'] = $placement;
 
         return $this;
     }

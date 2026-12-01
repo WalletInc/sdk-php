@@ -27,5 +27,7 @@ Name | Type | Description | Notes
 **items** | **mixed** |  | [optional]
 **excluded_states** | **mixed** |  | [optional]
 **no_purchase_necessary** | **mixed** |  | [optional]
+**state** | [**\OpenAPI\Client\Model\WTPrizeGameState**](WTPrizeGameState.md) |  | [optional]
+**placement** | [**\OpenAPI\Client\Model\WTPrizeGamePlacement**](WTPrizeGamePlacement.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
