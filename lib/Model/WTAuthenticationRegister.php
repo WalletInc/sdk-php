@@ -13,7 +13,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T18:24:32.497Z
+ * Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T20:16:09.641Z
  *
  * The version of the OpenAPI document: 2.69.1
  * Contact: development@wallet.inc
@@ -92,7 +92,8 @@ class WTAuthenticationRegister implements ModelInterface, ArrayAccess, \JsonSeri
         'recaptcha_token' => 'mixed',
         'affiliate_id' => 'mixed',
         'first_promoter_tracking_id' => 'mixed',
-        'first_promoter_affiliate_id' => 'mixed'
+        'first_promoter_affiliate_id' => 'mixed',
+        'referring_merchant_id' => 'mixed'
     ];
 
     /**
@@ -137,7 +138,8 @@ class WTAuthenticationRegister implements ModelInterface, ArrayAccess, \JsonSeri
         'recaptcha_token' => null,
         'affiliate_id' => null,
         'first_promoter_tracking_id' => null,
-        'first_promoter_affiliate_id' => null
+        'first_promoter_affiliate_id' => null,
+        'referring_merchant_id' => null
     ];
 
     /**
@@ -180,7 +182,8 @@ class WTAuthenticationRegister implements ModelInterface, ArrayAccess, \JsonSeri
         'recaptcha_token' => true,
         'affiliate_id' => true,
         'first_promoter_tracking_id' => true,
-        'first_promoter_affiliate_id' => true
+        'first_promoter_affiliate_id' => true,
+        'referring_merchant_id' => true
     ];
 
     /**
@@ -303,7 +306,8 @@ class WTAuthenticationRegister implements ModelInterface, ArrayAccess, \JsonSeri
         'recaptcha_token' => 'recaptcha_token',
         'affiliate_id' => 'affiliateID',
         'first_promoter_tracking_id' => 'firstPromoterTrackingID',
-        'first_promoter_affiliate_id' => 'firstPromoterAffiliateID'
+        'first_promoter_affiliate_id' => 'firstPromoterAffiliateID',
+        'referring_merchant_id' => 'referringMerchantID'
     ];
 
     /**
@@ -346,7 +350,8 @@ class WTAuthenticationRegister implements ModelInterface, ArrayAccess, \JsonSeri
         'recaptcha_token' => 'setRecaptchaToken',
         'affiliate_id' => 'setAffiliateId',
         'first_promoter_tracking_id' => 'setFirstPromoterTrackingId',
-        'first_promoter_affiliate_id' => 'setFirstPromoterAffiliateId'
+        'first_promoter_affiliate_id' => 'setFirstPromoterAffiliateId',
+        'referring_merchant_id' => 'setReferringMerchantId'
     ];
 
     /**
@@ -389,7 +394,8 @@ class WTAuthenticationRegister implements ModelInterface, ArrayAccess, \JsonSeri
         'recaptcha_token' => 'getRecaptchaToken',
         'affiliate_id' => 'getAffiliateId',
         'first_promoter_tracking_id' => 'getFirstPromoterTrackingId',
-        'first_promoter_affiliate_id' => 'getFirstPromoterAffiliateId'
+        'first_promoter_affiliate_id' => 'getFirstPromoterAffiliateId',
+        'referring_merchant_id' => 'getReferringMerchantId'
     ];
 
     /**
@@ -484,6 +490,7 @@ class WTAuthenticationRegister implements ModelInterface, ArrayAccess, \JsonSeri
         $this->setIfExists('affiliate_id', $data ?? [], null);
         $this->setIfExists('first_promoter_tracking_id', $data ?? [], null);
         $this->setIfExists('first_promoter_affiliate_id', $data ?? [], null);
+        $this->setIfExists('referring_merchant_id', $data ?? [], null);
     }
 
     /**
@@ -1857,6 +1864,40 @@ class WTAuthenticationRegister implements ModelInterface, ArrayAccess, \JsonSeri
             }
         }
         $this->container['first_promoter_affiliate_id'] = $first_promoter_affiliate_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets referring_merchant_id
+     *
+     * @return mixed|null
+     */
+    public function getReferringMerchantId()
+    {
+        return $this->container['referring_merchant_id'];
+    }
+
+    /**
+     * Sets referring_merchant_id
+     *
+     * @param mixed|null $referring_merchant_id referring_merchant_id
+     *
+     * @return self
+     */
+    public function setReferringMerchantId($referring_merchant_id)
+    {
+        if (is_null($referring_merchant_id)) {
+            array_push($this->openAPINullablesSetToNull, 'referring_merchant_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('referring_merchant_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['referring_merchant_id'] = $referring_merchant_id;
 
         return $this;
     }

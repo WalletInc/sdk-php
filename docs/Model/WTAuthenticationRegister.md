@@ -39,5 +39,6 @@ Name | Type | Description | Notes
 **affiliate_id** | **mixed** |  | [optional]
 **first_promoter_tracking_id** | **mixed** |  | [optional]
 **first_promoter_affiliate_id** | **mixed** |  | [optional]
+**referring_merchant_id** | **mixed** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
