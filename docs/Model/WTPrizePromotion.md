@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **no_restricted_items_attested** | **mixed** |  | [optional]
 **sponsor_terms_accepted** | **mixed** |  | [optional]
 **sponsor_legal_name** | **mixed** |  | [optional]
+**free_play_location** | **mixed** |  | [optional]
+**payment_design_id** | **mixed** |  | [optional]
 **per_guest_play_limit** | **mixed** |  |
 **play_limit_period** | [**\OpenAPI\Client\Model\WTPrizeGamePlayLimitPeriod**](WTPrizeGamePlayLimitPeriod.md) |  |
 **start_date** | **mixed** |  |

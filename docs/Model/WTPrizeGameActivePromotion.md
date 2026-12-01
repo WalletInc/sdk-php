@@ -7,10 +7,13 @@ Name | Type | Description | Notes
 **active** | **mixed** |  |
 **promotion_id** | **mixed** |  | [optional]
 **game_type** | [**\OpenAPI\Client\Model\WTPrizeGameType**](WTPrizeGameType.md) |  | [optional]
+**trigger_type** | [**\OpenAPI\Client\Model\WTPrizeGameTrigger**](WTPrizeGameTrigger.md) |  | [optional]
 **sponsor_name** | **mixed** |  | [optional]
 **sponsor_legal_name** | **mixed** |  | [optional]
 **sponsor_address** | **mixed** |  | [optional]
 **sponsor_state** | **mixed** |  | [optional]
+**is_platform_sponsor** | **mixed** |  | [optional]
+**free_play_location** | **mixed** |  | [optional]
 **title** | **mixed** |  | [optional]
 **odds_disclosure** | **mixed** |  | [optional]
 **minimum_age** | **mixed** |  | [optional]
