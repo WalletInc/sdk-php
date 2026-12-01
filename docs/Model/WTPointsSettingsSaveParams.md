@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**earning_enabled** | **bool** |  |
+**earning_enabled** | **mixed** |  |
 **points_per_dollar** | **mixed** |  |
 **award_cap_cents** | **mixed** |  |
 

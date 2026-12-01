@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**version_id** | **string** |  |
+**version_id** | **mixed** |  |
 **previous_qualify_points** | **mixed** |  |
 **qualify_points** | **mixed** |  |
 **kind** | [**\OpenAPI\Client\Model\WTTierThresholdVersionKind**](WTTierThresholdVersionKind.md) |  |
-**upgraded_at_save** | **float** |  |
+**upgraded_at_save** | **mixed** |  |
 **employee_name** | **mixed** |  |
-**created_at** | **\DateTime** |  |
+**created_at** | **mixed** |  |
 **undone_at** | **mixed** |  |
 **can_undo** | **mixed** | True only for the tier&#39;s current version, if it has not been undone. |
 

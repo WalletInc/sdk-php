@@ -11,7 +11,11 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 | [**fetchMembershipTierById()**](MembershipTiersApi.md#fetchMembershipTierById) | **GET** /v2/membership/tier/{id} | Get Membership Tier |
 | [**fetchMembershipTierHistoryLog()**](MembershipTiersApi.md#fetchMembershipTierHistoryLog) | **POST** /v2/membership/tier/history/log | Get Membership Tier history |
 | [**fetchMembershipTierRedemptionLog()**](MembershipTiersApi.md#fetchMembershipTierRedemptionLog) | **POST** /v2/membership/tier/redemption/log | Get Membership Tier redemption log |
+| [**fetchTierThresholdVersions()**](MembershipTiersApi.md#fetchTierThresholdVersions) | **GET** /membership/tier/{tierID}/threshold/versions | List a tier&#39;s threshold versions |
+| [**previewTierThreshold()**](MembershipTiersApi.md#previewTierThreshold) | **POST** /membership/tier/{tierID}/threshold/preview | Preview a tier threshold |
 | [**restoreMembershipTier()**](MembershipTiersApi.md#restoreMembershipTier) | **PATCH** /v2/membership/tier/{id} | Restore Membership Tier |
+| [**saveTierThreshold()**](MembershipTiersApi.md#saveTierThreshold) | **POST** /membership/tier/{tierID}/threshold | Save a tier threshold |
+| [**undoTierThreshold()**](MembershipTiersApi.md#undoTierThreshold) | **POST** /membership/tier/threshold/version/{versionID}/undo | Undo a tier threshold change |
 | [**updateMembershipTier()**](MembershipTiersApi.md#updateMembershipTier) | **PUT** /v2/membership/tier/{id} | Update Membership Tier |
 
 
@@ -435,6 +439,130 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `fetchTierThresholdVersions()`
+
+```php
+fetchTierThresholdVersions($tier_id): \OpenAPI\Client\Model\WTTierThresholdVersion[]
+```
+
+List a tier's threshold versions
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_token
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('access-token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('access-token', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\MembershipTiersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$tier_id = 'tier_id_example'; // string
+
+try {
+    $result = $apiInstance->fetchTierThresholdVersions($tier_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling MembershipTiersApi->fetchTierThresholdVersions: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tier_id** | **string**|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\WTTierThresholdVersion[]**](../Model/WTTierThresholdVersion.md)
+
+### Authorization
+
+[api_token](../../README.md#api_token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `previewTierThreshold()`
+
+```php
+previewTierThreshold($tier_id, $wt_tier_threshold_params): \OpenAPI\Client\Model\WTTierThresholdPreview
+```
+
+Preview a tier threshold
+
+Shows how many members would move up to this tier if `qualifyPoints` were saved. Changes nothing. 409 when another live tier already uses that threshold; 422 on a manual-only tier.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_token
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('access-token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('access-token', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\MembershipTiersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$tier_id = 'tier_id_example'; // string
+$wt_tier_threshold_params = new \OpenAPI\Client\Model\WTTierThresholdParams(); // \OpenAPI\Client\Model\WTTierThresholdParams
+
+try {
+    $result = $apiInstance->previewTierThreshold($tier_id, $wt_tier_threshold_params);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling MembershipTiersApi->previewTierThreshold: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tier_id** | **string**|  | |
+| **wt_tier_threshold_params** | [**\OpenAPI\Client\Model\WTTierThresholdParams**](../Model/WTTierThresholdParams.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\WTTierThresholdPreview**](../Model/WTTierThresholdPreview.md)
+
+### Authorization
+
+[api_token](../../README.md#api_token)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `restoreMembershipTier()`
 
 ```php
@@ -489,6 +617,134 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `saveTierThreshold()`
+
+```php
+saveTierThreshold($tier_id, $wt_tier_threshold_params): \OpenAPI\Client\Model\WTTierThresholdApplyResult
+```
+
+Save a tier threshold
+
+Saves the threshold as a new version and moves qualifying members up at once. Undo it with the version id returned.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_token
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('access-token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('access-token', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\MembershipTiersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$tier_id = 'tier_id_example'; // string
+$wt_tier_threshold_params = new \OpenAPI\Client\Model\WTTierThresholdParams(); // \OpenAPI\Client\Model\WTTierThresholdParams
+
+try {
+    $result = $apiInstance->saveTierThreshold($tier_id, $wt_tier_threshold_params);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling MembershipTiersApi->saveTierThreshold: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tier_id** | **string**|  | |
+| **wt_tier_threshold_params** | [**\OpenAPI\Client\Model\WTTierThresholdParams**](../Model/WTTierThresholdParams.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\WTTierThresholdApplyResult**](../Model/WTTierThresholdApplyResult.md)
+
+### Authorization
+
+[api_token](../../README.md#api_token)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `undoTierThreshold()`
+
+```php
+undoTierThreshold($version_id, $wt_tier_threshold_undo_params): \OpenAPI\Client\Model\WTTierThresholdUndoResult
+```
+
+Undo a tier threshold change
+
+Moves back the members that version moved and restores the previous threshold, written as a new version. Only the tier's current version can be undone (409 otherwise). Send `dryRun: true` first to get the counts without changing anything.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_token
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('access-token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('access-token', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\MembershipTiersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$version_id = 'version_id_example'; // string
+$wt_tier_threshold_undo_params = new \OpenAPI\Client\Model\WTTierThresholdUndoParams(); // \OpenAPI\Client\Model\WTTierThresholdUndoParams
+
+try {
+    $result = $apiInstance->undoTierThreshold($version_id, $wt_tier_threshold_undo_params);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling MembershipTiersApi->undoTierThreshold: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **version_id** | **string**|  | |
+| **wt_tier_threshold_undo_params** | [**\OpenAPI\Client\Model\WTTierThresholdUndoParams**](../Model/WTTierThresholdUndoParams.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\WTTierThresholdUndoResult**](../Model/WTTierThresholdUndoResult.md)
+
+### Authorization
+
+[api_token](../../README.md#api_token)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

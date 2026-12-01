@@ -4,17 +4,85 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**adjustMemberPoints()**](ClubMembersApi.md#adjustMemberPoints) | **POST** /membership/member/{memberID}/points/adjust | Adjust a member&#39;s points |
 | [**archiveMember()**](ClubMembersApi.md#archiveMember) | **DELETE** /v2/membership/member/{id} | Archive Member |
 | [**createMember()**](ClubMembersApi.md#createMember) | **POST** /v2/membership/member | Create Member |
 | [**fetchMemberById()**](ClubMembersApi.md#fetchMemberById) | **GET** /v2/membership/member/{id} | Get Member |
 | [**fetchMemberHistoryLog()**](ClubMembersApi.md#fetchMemberHistoryLog) | **POST** /v2/membership/member/history/log | Get Member history |
+| [**fetchMemberPointsLedger()**](ClubMembersApi.md#fetchMemberPointsLedger) | **GET** /membership/member/{memberID}/points/ledger | Get a member&#39;s points history |
 | [**fetchMemberRedemptionLog()**](ClubMembersApi.md#fetchMemberRedemptionLog) | **POST** /v2/membership/member/redemption/log | Get Member redemption log |
 | [**fetchMembersByPage()**](ClubMembersApi.md#fetchMembersByPage) | **POST** /v2/membership/member/page | Get Members |
 | [**fetchMembersCount()**](ClubMembersApi.md#fetchMembersCount) | **GET** /v2/membership/member/count | Count Members |
+| [**fetchPointsSettings()**](ClubMembersApi.md#fetchPointsSettings) | **GET** /membership/points/settings | Get points settings |
 | [**restoreMember()**](ClubMembersApi.md#restoreMember) | **PATCH** /v2/membership/member/{id} | Restore Member |
+| [**savePointsSettings()**](ClubMembersApi.md#savePointsSettings) | **PUT** /membership/points/settings | Save points settings |
 | [**searchMembers()**](ClubMembersApi.md#searchMembers) | **POST** /v2/membership/member/search | Search for Members |
 | [**updateMember()**](ClubMembersApi.md#updateMember) | **PUT** /v2/membership/member/{id} | Update Member |
 
+
+## `adjustMemberPoints()`
+
+```php
+adjustMemberPoints($member_id, $wt_points_adjust_params): \OpenAPI\Client\Model\WTPointsAdjustResult
+```
+
+Adjust a member's points
+
+Adds or removes points with a reason. A change that would take the balance below zero is refused, not floored. Sending the same `idempotencyKey` again returns the original result with `replayed: true`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_token
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('access-token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('access-token', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\ClubMembersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$member_id = 'member_id_example'; // string
+$wt_points_adjust_params = new \OpenAPI\Client\Model\WTPointsAdjustParams(); // \OpenAPI\Client\Model\WTPointsAdjustParams
+
+try {
+    $result = $apiInstance->adjustMemberPoints($member_id, $wt_points_adjust_params);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ClubMembersApi->adjustMemberPoints: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **member_id** | **string**|  | |
+| **wt_points_adjust_params** | [**\OpenAPI\Client\Model\WTPointsAdjustParams**](../Model/WTPointsAdjustParams.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\WTPointsAdjustResult**](../Model/WTPointsAdjustResult.md)
+
+### Authorization
+
+[api_token](../../README.md#api_token)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `archiveMember()`
 
@@ -256,6 +324,76 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `fetchMemberPointsLedger()`
+
+```php
+fetchMemberPointsLedger($member_id, $page_num, $page_size, $start_date, $end_date): \OpenAPI\Client\Model\WTPointsLedgerPage
+```
+
+Get a member's points history
+
+Every change to a member's points, newest first.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_token
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('access-token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('access-token', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\ClubMembersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$member_id = 'member_id_example'; // string
+$page_num = 1; // int
+$page_size = 25; // int
+$start_date = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime
+$end_date = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime
+
+try {
+    $result = $apiInstance->fetchMemberPointsLedger($member_id, $page_num, $page_size, $start_date, $end_date);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ClubMembersApi->fetchMemberPointsLedger: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **member_id** | **string**|  | |
+| **page_num** | **int**|  | [optional] [default to 1] |
+| **page_size** | **int**|  | [optional] [default to 25] |
+| **start_date** | **\DateTime**|  | [optional] |
+| **end_date** | **\DateTime**|  | [optional] |
+
+### Return type
+
+[**\OpenAPI\Client\Model\WTPointsLedgerPage**](../Model/WTPointsLedgerPage.md)
+
+### Authorization
+
+[api_token](../../README.md#api_token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `fetchMemberRedemptionLog()`
 
 ```php
@@ -433,6 +571,65 @@ This endpoint does not need any parameter.
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `fetchPointsSettings()`
+
+```php
+fetchPointsSettings(): \OpenAPI\Client\Model\WTPointsSettings
+```
+
+Get points settings
+
+Earning is off until the merchant switches it on. A merchant that never saved settings gets the defaults with `earningEnabled: false`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_token
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('access-token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('access-token', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\ClubMembersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->fetchPointsSettings();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ClubMembersApi->fetchPointsSettings: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\OpenAPI\Client\Model\WTPointsSettings**](../Model/WTPointsSettings.md)
+
+### Authorization
+
+[api_token](../../README.md#api_token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `restoreMember()`
 
 ```php
@@ -487,6 +684,68 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `savePointsSettings()`
+
+```php
+savePointsSettings($wt_points_settings_save_params): \OpenAPI\Client\Model\WTPointsSettings
+```
+
+Save points settings
+
+Refused with 422 when the merchant's plan doesn't include Points on Purchase.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_token
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('access-token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('access-token', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\ClubMembersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$wt_points_settings_save_params = new \OpenAPI\Client\Model\WTPointsSettingsSaveParams(); // \OpenAPI\Client\Model\WTPointsSettingsSaveParams
+
+try {
+    $result = $apiInstance->savePointsSettings($wt_points_settings_save_params);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ClubMembersApi->savePointsSettings: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **wt_points_settings_save_params** | [**\OpenAPI\Client\Model\WTPointsSettingsSaveParams**](../Model/WTPointsSettingsSaveParams.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\WTPointsSettings**](../Model/WTPointsSettings.md)
+
+### Authorization
+
+[api_token](../../README.md#api_token)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -556,7 +815,7 @@ try {
 ## `updateMember()`
 
 ```php
-updateMember($id, $pick_wt_member_member_idor_first_name_or_last_name_or_membership_tier_idor_points_accrued_or_mobile_number_or_email_or_birthday): \OpenAPI\Client\Model\WTMember
+updateMember($id, $wt_member_update_params): \OpenAPI\Client\Model\WTMember
 ```
 
 Update Member
@@ -581,10 +840,10 @@ $apiInstance = new OpenAPI\Client\Api\ClubMembersApi(
     $config
 );
 $id = 'id_example'; // string
-$pick_wt_member_member_idor_first_name_or_last_name_or_membership_tier_idor_points_accrued_or_mobile_number_or_email_or_birthday = new \OpenAPI\Client\Model\PickWTMemberMemberIDOrFirstNameOrLastNameOrMembershipTierIDOrPointsAccruedOrMobileNumberOrEmailOrBirthday(); // \OpenAPI\Client\Model\PickWTMemberMemberIDOrFirstNameOrLastNameOrMembershipTierIDOrPointsAccruedOrMobileNumberOrEmailOrBirthday
+$wt_member_update_params = new \OpenAPI\Client\Model\WTMemberUpdateParams(); // \OpenAPI\Client\Model\WTMemberUpdateParams
 
 try {
-    $result = $apiInstance->updateMember($id, $pick_wt_member_member_idor_first_name_or_last_name_or_membership_tier_idor_points_accrued_or_mobile_number_or_email_or_birthday);
+    $result = $apiInstance->updateMember($id, $wt_member_update_params);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ClubMembersApi->updateMember: ', $e->getMessage(), PHP_EOL;
@@ -596,7 +855,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**|  | |
-| **pick_wt_member_member_idor_first_name_or_last_name_or_membership_tier_idor_points_accrued_or_mobile_number_or_email_or_birthday** | [**\OpenAPI\Client\Model\PickWTMemberMemberIDOrFirstNameOrLastNameOrMembershipTierIDOrPointsAccruedOrMobileNumberOrEmailOrBirthday**](../Model/PickWTMemberMemberIDOrFirstNameOrLastNameOrMembershipTierIDOrPointsAccruedOrMobileNumberOrEmailOrBirthday.md)|  | |
+| **wt_member_update_params** | [**\OpenAPI\Client\Model\WTMemberUpdateParams**](../Model/WTMemberUpdateParams.md)|  | |
 
 ### Return type
 

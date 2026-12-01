@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  |
+**id** | **mixed** |  |
 **entry_type** | [**\OpenAPI\Client\Model\WTPointsLedgerEntryType**](WTPointsLedgerEntryType.md) |  |
 **points** | **mixed** | Signed: positive adds to the balance, negative takes from it. |
-**source** | **string** |  |
+**source** | **mixed** |  |
 **source_label** | **mixed** | A plain-words label for &#x60;source&#x60;, ready to show. |
-**created_at** | **\DateTime** |  |
+**created_at** | **mixed** |  |
 **employee_name** | **mixed** |  |
 **reason** | **mixed** |  |
 **eligible_amount_cents** | **mixed** |  |
