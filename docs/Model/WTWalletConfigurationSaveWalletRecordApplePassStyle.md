@@ -10,5 +10,6 @@ Name | Type | Description | Notes
 **strip_color** | **mixed** |  | [optional]
 **logo_url** | **mixed** |  | [optional]
 **icon_url** | **mixed** |  | [optional]
+**banner_image_url** | **mixed** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
