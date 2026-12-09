@@ -567,6 +567,8 @@ docs/Model/WTPrizeGamePlayRequest.md
 docs/Model/WTPrizeGamePlayResult.md
 docs/Model/WTPrizeGamePlayResultOutcome.md
 docs/Model/WTPrizeGamePlayResultPrize.md
+docs/Model/WTPrizeGameState.md
+docs/Model/WTPrizeGameStateEntry.md
 docs/Model/WTPrizeGameTrigger.md
 docs/Model/WTPrizeGameType.md
 docs/Model/WTPrizeItemRules.md
@@ -1272,6 +1274,8 @@ lib/Model/WTPrizeGamePlayRequest.php
 lib/Model/WTPrizeGamePlayResult.php
 lib/Model/WTPrizeGamePlayResultOutcome.php
 lib/Model/WTPrizeGamePlayResultPrize.php
+lib/Model/WTPrizeGameState.php
+lib/Model/WTPrizeGameStateEntry.php
 lib/Model/WTPrizeGameTrigger.php
 lib/Model/WTPrizeGameType.php
 lib/Model/WTPrizeItemRules.php
@@ -1974,6 +1978,8 @@ test/Model/WTPrizeGamePlayRequestTest.php
 test/Model/WTPrizeGamePlayResultOutcomeTest.php
 test/Model/WTPrizeGamePlayResultPrizeTest.php
 test/Model/WTPrizeGamePlayResultTest.php
+test/Model/WTPrizeGameStateEntryTest.php
+test/Model/WTPrizeGameStateTest.php
 test/Model/WTPrizeGameTriggerTest.php
 test/Model/WTPrizeGameTypeTest.php
 test/Model/WTPrizeItemRulesTest.php

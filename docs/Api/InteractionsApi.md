@@ -18,6 +18,7 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 | [**fetchDynamicVoucherWithVoucherID()**](InteractionsApi.md#fetchDynamicVoucherWithVoucherID) | **GET** /wallet/dynamicVoucher/{voucherID} | Get dynamic voucher |
 | [**fetchGuestOrder()**](InteractionsApi.md#fetchGuestOrder) | **GET** /wallet/payments/order/{id} | Fetch a guest order receipt (KAN-802) |
 | [**fetchMemberInformation()**](InteractionsApi.md#fetchMemberInformation) | **GET** /wallet/member | Get member information |
+| [**fetchPrizeGameStates()**](InteractionsApi.md#fetchPrizeGameStates) | **GET** /wallet/prizeGame/states | Check the state of prize games a guest&#39;s device remembers Whether each game is upcoming, running or ended, so the wallet home can drop a card for a game the merchant ended early. Takes up to 10 \&quot;PP\&quot; game ids, comma-separated; anything else is ignored. A game that no longer exists reads as \&quot;ended\&quot;. This is a status check: it records no page view. |
 | [**fetchStaticVoucherWithVoucherID()**](InteractionsApi.md#fetchStaticVoucherWithVoucherID) | **GET** /wallet/staticVoucher/{voucherID} | Get static voucher |
 | [**fetchWalletPageWithToken()**](InteractionsApi.md#fetchWalletPageWithToken) | **POST** /wallet/page/token | Get page (token-scoped) |
 | [**fetchWalletPaymentObjectsWithToken()**](InteractionsApi.md#fetchWalletPaymentObjectsWithToken) | **POST** /wallet/paymentObject/token | Get payment objects (token-scoped) |
@@ -790,6 +791,60 @@ try {
 ### Authorization
 
 [api_token](../../README.md#api_token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `fetchPrizeGameStates()`
+
+```php
+fetchPrizeGameStates($ids): \OpenAPI\Client\Model\WTPrizeGameStateEntry[]
+```
+
+Check the state of prize games a guest's device remembers Whether each game is upcoming, running or ended, so the wallet home can drop a card for a game the merchant ended early. Takes up to 10 \"PP\" game ids, comma-separated; anything else is ignored. A game that no longer exists reads as \"ended\". This is a status check: it records no page view.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new OpenAPI\Client\Api\InteractionsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$ids = PPa1b2c3d4e5,PPf6g7h8i9j0; // string | Comma-separated \"PP\" game ids, at most 10
+
+try {
+    $result = $apiInstance->fetchPrizeGameStates($ids);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InteractionsApi->fetchPrizeGameStates: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **ids** | **string**| Comma-separated \&quot;PP\&quot; game ids, at most 10 | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\WTPrizeGameStateEntry[]**](../Model/WTPrizeGameStateEntry.md)
+
+### Authorization
+
+No authorization required
 
 ### HTTP request headers
 
