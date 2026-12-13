@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **url** | **mixed** |  |
 **media_url** | **mixed** |  | [optional]
 **published_date** | **mixed** |  | [optional]
+**is_pinned** | **mixed** |  | [optional]
 **id** | [**\OpenAPI\Client\Model\AmenityId**](AmenityId.md) |  |
 **page_id** | **mixed** |  | [optional]
 **created_at** | **mixed** |  |

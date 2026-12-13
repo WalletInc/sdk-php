@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **media_url** | **mixed** |  |
 **sequence_number** | **mixed** |  |
 **is_pinned** | **mixed** |  | [optional]
+**alt_text** | **mixed** |  | [optional]
+**album** | **mixed** |  | [optional]
 **id** | [**\OpenAPI\Client\Model\AmenityId**](AmenityId.md) |  |
 **created_at** | **mixed** |  |
 **updated_at** | **mixed** |  |

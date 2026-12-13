@@ -14,7 +14,7 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 | [**fetchPrizePromotions()**](PrizesApi.md#fetchPrizePromotions) | **GET** /v2/prizePromotions/all | List the merchant&#39;s prize-game promotions |
 | [**restoreAdvertisementCredit()**](PrizesApi.md#restoreAdvertisementCredit) | **PATCH** /v2/payment/advertisementCredit/{id} | Restore Prize |
 | [**updateAdvertisementCredit()**](PrizesApi.md#updateAdvertisementCredit) | **PUT** /v2/payment/advertisementCredit/{id} | Update Prize |
-| [**updatePrizePromotion()**](PrizesApi.md#updatePrizePromotion) | **PUT** /v2/prizePromotions/{promotionID} | Update a prize-game promotion Deactivate a promotion or bring its end date forward. |
+| [**updatePrizePromotion()**](PrizesApi.md#updatePrizePromotion) | **PUT** /v2/prizePromotions/{promotionID} | Update a prize-game promotion Deactivate a promotion, bring its end date forward, or rename it. A rename changes only the title, is recorded with who made it and when, and moves the Official Rules \&quot;last updated\&quot; date. |
 
 
 ## `archiveAdvertisementCredit()`
@@ -619,7 +619,7 @@ try {
 updatePrizePromotion($promotion_id, $wt_prize_promotion_update_params): \OpenAPI\Client\Model\WTPrizePromotion
 ```
 
-Update a prize-game promotion Deactivate a promotion or bring its end date forward.
+Update a prize-game promotion Deactivate a promotion, bring its end date forward, or rename it. A rename changes only the title, is recorded with who made it and when, and moves the Official Rules \"last updated\" date.
 
 ### Example
 

@@ -34,5 +34,6 @@ Name | Type | Description | Notes
 **is_active** | **mixed** |  |
 **total_prize_pool_value** | **mixed** |  |
 **odds_disclosure** | **mixed** |  |
+**rules_updated_at** | **mixed** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

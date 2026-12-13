@@ -79,7 +79,12 @@ docs/Model/AdvertisementCredit.md
 docs/Model/AdvertisementCreditBroadcast.md
 docs/Model/AdvertisementCreditScan.md
 docs/Model/Amenity.md
+docs/Model/AmenityAccess.md
+docs/Model/AmenityActionType.md
+docs/Model/AmenityBadge.md
+docs/Model/AmenityHours.md
 docs/Model/AmenityId.md
+docs/Model/AmenityOpenNow.md
 docs/Model/Announcement.md
 docs/Model/ApplicableTerminals.md
 docs/Model/Assistant.md
@@ -115,6 +120,7 @@ docs/Model/CreateRunOnThreadRequest.md
 docs/Model/CreateStaticVoucherCampaign.md
 docs/Model/CreateStaticVoucherCampaignWithVoucherWithCSV.md
 docs/Model/Dining.md
+docs/Model/DiningDressCode.md
 docs/Model/Document.md
 docs/Model/DuplicateRowFound.md
 docs/Model/DynamicVoucher.md
@@ -156,6 +162,7 @@ docs/Model/FetchStaticVouchersPage200Response.md
 docs/Model/ForbiddenRequest.md
 docs/Model/ForeignKeyDoesNotExist.md
 docs/Model/Gaming.md
+docs/Model/GamingAgeLimit.md
 docs/Model/HelpDeskRequest.md
 docs/Model/ImageGrid.md
 docs/Model/ImportTicketsRequest.md
@@ -296,6 +303,7 @@ docs/Model/Response.md
 docs/Model/Role.md
 docs/Model/RoleAuditLog.md
 docs/Model/RoomRate.md
+docs/Model/RoomRateRoomSizeUnit.md
 docs/Model/SSImportedListRecipientCreateParams.md
 docs/Model/SSOptInSource.md
 docs/Model/SSOutboundStatuses.md
@@ -344,6 +352,7 @@ docs/Model/WTAdvertisementCreditCreateParams.md
 docs/Model/WTAdvertisementCreditScan.md
 docs/Model/WTAdvertisementCreditUpdateParams.md
 docs/Model/WTAgeRestriction.md
+docs/Model/WTAmenityAccess.md
 docs/Model/WTAmenityCreateParams.md
 docs/Model/WTAmenityUpdateParams.md
 docs/Model/WTAndroidKeystoreResponse.md
@@ -400,6 +409,7 @@ docs/Model/WTCustomerSearchByPhoneNumber.md
 docs/Model/WTDiningCreateParams.md
 docs/Model/WTDiningUpdateParams.md
 docs/Model/WTDisclosureBasis.md
+docs/Model/WTDressCode.md
 docs/Model/WTDynamicVoucher.md
 docs/Model/WTDynamicVoucherCreateParams.md
 docs/Model/WTDynamicVoucherRedemption.md
@@ -453,6 +463,9 @@ docs/Model/WTGuestCreatePaymentIntentResponse.md
 docs/Model/WTGuestDonationRequest.md
 docs/Model/WTGuestDonationRequestType.md
 docs/Model/WTGuestOrderReceipt.md
+docs/Model/WTHours.md
+docs/Model/WTHoursSpecialDate.md
+docs/Model/WTHoursWindow.md
 docs/Model/WTImageGridCreateParams.md
 docs/Model/WTImageGridUpdateParams.md
 docs/Model/WTImportConsentBasis.md
@@ -464,6 +477,9 @@ docs/Model/WTInfoGenesisLookupRequestErrors.md
 docs/Model/WTInfoGenesisRecordFilterParameters.md
 docs/Model/WTInfoGenesisRoutingIDs.md
 docs/Model/WTInfoGenesisUniquePostingIDs.md
+docs/Model/WTItemActionType.md
+docs/Model/WTItemBadge.md
+docs/Model/WTItemPhoto.md
 docs/Model/WTLeadFiConsumerProfile.md
 docs/Model/WTLeadFiConsumerProfileAddress.md
 docs/Model/WTLeadFiConsumerProfileAssets.md
@@ -524,6 +540,7 @@ docs/Model/WTMessageInstance.md
 docs/Model/WTMessageType.md
 docs/Model/WTNewsArticleCreateParams.md
 docs/Model/WTNewsArticleUpdateParams.md
+docs/Model/WTOpenNow.md
 docs/Model/WTOptInList.md
 docs/Model/WTOptInListCreationParams.md
 docs/Model/WTOrder.md
@@ -608,8 +625,10 @@ docs/Model/WTRelatedItemUsage.md
 docs/Model/WTRelatedItems.md
 docs/Model/WTRelatedItemsUpdate.md
 docs/Model/WTRole.md
+docs/Model/WTRoomAmenity.md
 docs/Model/WTRoomRateCreateParams.md
 docs/Model/WTRoomRateUpdateParams.md
+docs/Model/WTRoomSizeUnit.md
 docs/Model/WTSMSAcquirePhoneNumber.md
 docs/Model/WTSMSImportOptInListSubscribers.md
 docs/Model/WTSMSImportedListCreate.md
@@ -665,6 +684,7 @@ docs/Model/WTTrafficClass.md
 docs/Model/WTTwilioRequestAuthyCode.md
 docs/Model/WTTwilioVerifyAuthyCode.md
 docs/Model/WTTwilioVerifyAuthyCodeResponse.md
+docs/Model/WTVenueAgeLimit.md
 docs/Model/WTVideoCreateParams.md
 docs/Model/WTVideoOrientation.md
 docs/Model/WTVideoPlaybackSource.md
@@ -785,7 +805,12 @@ lib/Model/AdvertisementCredit.php
 lib/Model/AdvertisementCreditBroadcast.php
 lib/Model/AdvertisementCreditScan.php
 lib/Model/Amenity.php
+lib/Model/AmenityAccess.php
+lib/Model/AmenityActionType.php
+lib/Model/AmenityBadge.php
+lib/Model/AmenityHours.php
 lib/Model/AmenityId.php
+lib/Model/AmenityOpenNow.php
 lib/Model/Announcement.php
 lib/Model/ApplicableTerminals.php
 lib/Model/Assistant.php
@@ -821,6 +846,7 @@ lib/Model/CreateRunOnThreadRequest.php
 lib/Model/CreateStaticVoucherCampaign.php
 lib/Model/CreateStaticVoucherCampaignWithVoucherWithCSV.php
 lib/Model/Dining.php
+lib/Model/DiningDressCode.php
 lib/Model/Document.php
 lib/Model/DuplicateRowFound.php
 lib/Model/DynamicVoucher.php
@@ -862,6 +888,7 @@ lib/Model/FetchStaticVouchersPage200Response.php
 lib/Model/ForbiddenRequest.php
 lib/Model/ForeignKeyDoesNotExist.php
 lib/Model/Gaming.php
+lib/Model/GamingAgeLimit.php
 lib/Model/HelpDeskRequest.php
 lib/Model/ImageGrid.php
 lib/Model/ImportTicketsRequest.php
@@ -1003,6 +1030,7 @@ lib/Model/Response.php
 lib/Model/Role.php
 lib/Model/RoleAuditLog.php
 lib/Model/RoomRate.php
+lib/Model/RoomRateRoomSizeUnit.php
 lib/Model/SSImportedListRecipientCreateParams.php
 lib/Model/SSOptInSource.php
 lib/Model/SSOutboundStatuses.php
@@ -1051,6 +1079,7 @@ lib/Model/WTAdvertisementCreditCreateParams.php
 lib/Model/WTAdvertisementCreditScan.php
 lib/Model/WTAdvertisementCreditUpdateParams.php
 lib/Model/WTAgeRestriction.php
+lib/Model/WTAmenityAccess.php
 lib/Model/WTAmenityCreateParams.php
 lib/Model/WTAmenityUpdateParams.php
 lib/Model/WTAndroidKeystoreResponse.php
@@ -1107,6 +1136,7 @@ lib/Model/WTCustomerSearchByPhoneNumber.php
 lib/Model/WTDiningCreateParams.php
 lib/Model/WTDiningUpdateParams.php
 lib/Model/WTDisclosureBasis.php
+lib/Model/WTDressCode.php
 lib/Model/WTDynamicVoucher.php
 lib/Model/WTDynamicVoucherCreateParams.php
 lib/Model/WTDynamicVoucherRedemption.php
@@ -1160,6 +1190,9 @@ lib/Model/WTGuestCreatePaymentIntentResponse.php
 lib/Model/WTGuestDonationRequest.php
 lib/Model/WTGuestDonationRequestType.php
 lib/Model/WTGuestOrderReceipt.php
+lib/Model/WTHours.php
+lib/Model/WTHoursSpecialDate.php
+lib/Model/WTHoursWindow.php
 lib/Model/WTImageGridCreateParams.php
 lib/Model/WTImageGridUpdateParams.php
 lib/Model/WTImportConsentBasis.php
@@ -1171,6 +1204,9 @@ lib/Model/WTInfoGenesisLookupRequestErrors.php
 lib/Model/WTInfoGenesisRecordFilterParameters.php
 lib/Model/WTInfoGenesisRoutingIDs.php
 lib/Model/WTInfoGenesisUniquePostingIDs.php
+lib/Model/WTItemActionType.php
+lib/Model/WTItemBadge.php
+lib/Model/WTItemPhoto.php
 lib/Model/WTLeadFiConsumerProfile.php
 lib/Model/WTLeadFiConsumerProfileAddress.php
 lib/Model/WTLeadFiConsumerProfileAssets.php
@@ -1231,6 +1267,7 @@ lib/Model/WTMessageInstance.php
 lib/Model/WTMessageType.php
 lib/Model/WTNewsArticleCreateParams.php
 lib/Model/WTNewsArticleUpdateParams.php
+lib/Model/WTOpenNow.php
 lib/Model/WTOptInList.php
 lib/Model/WTOptInListCreationParams.php
 lib/Model/WTOrder.php
@@ -1315,8 +1352,10 @@ lib/Model/WTRelatedItemUsage.php
 lib/Model/WTRelatedItems.php
 lib/Model/WTRelatedItemsUpdate.php
 lib/Model/WTRole.php
+lib/Model/WTRoomAmenity.php
 lib/Model/WTRoomRateCreateParams.php
 lib/Model/WTRoomRateUpdateParams.php
+lib/Model/WTRoomSizeUnit.php
 lib/Model/WTSMSAcquirePhoneNumber.php
 lib/Model/WTSMSImportOptInListSubscribers.php
 lib/Model/WTSMSImportedListCreate.php
@@ -1372,6 +1411,7 @@ lib/Model/WTTrafficClass.php
 lib/Model/WTTwilioRequestAuthyCode.php
 lib/Model/WTTwilioVerifyAuthyCode.php
 lib/Model/WTTwilioVerifyAuthyCodeResponse.php
+lib/Model/WTVenueAgeLimit.php
 lib/Model/WTVideoCreateParams.php
 lib/Model/WTVideoOrientation.php
 lib/Model/WTVideoPlaybackSource.php
@@ -1489,7 +1529,12 @@ test/Model/A2PStandardSubmissionTest.php
 test/Model/AdvertisementCreditBroadcastTest.php
 test/Model/AdvertisementCreditScanTest.php
 test/Model/AdvertisementCreditTest.php
+test/Model/AmenityAccessTest.php
+test/Model/AmenityActionTypeTest.php
+test/Model/AmenityBadgeTest.php
+test/Model/AmenityHoursTest.php
 test/Model/AmenityIdTest.php
+test/Model/AmenityOpenNowTest.php
 test/Model/AmenityTest.php
 test/Model/AnnouncementTest.php
 test/Model/ApplicableTerminalsTest.php
@@ -1525,6 +1570,7 @@ test/Model/CreateFile200ResponseTest.php
 test/Model/CreateRunOnThreadRequestTest.php
 test/Model/CreateStaticVoucherCampaignTest.php
 test/Model/CreateStaticVoucherCampaignWithVoucherWithCSVTest.php
+test/Model/DiningDressCodeTest.php
 test/Model/DiningTest.php
 test/Model/DocumentTest.php
 test/Model/DuplicateRowFoundTest.php
@@ -1566,6 +1612,7 @@ test/Model/FetchPerformanceTicketsPage200ResponseTest.php
 test/Model/FetchStaticVouchersPage200ResponseTest.php
 test/Model/ForbiddenRequestTest.php
 test/Model/ForeignKeyDoesNotExistTest.php
+test/Model/GamingAgeLimitTest.php
 test/Model/GamingTest.php
 test/Model/HelpDeskRequestTest.php
 test/Model/ImageGridTest.php
@@ -1706,6 +1753,7 @@ test/Model/RequestTest.php
 test/Model/ResponseTest.php
 test/Model/RoleAuditLogTest.php
 test/Model/RoleTest.php
+test/Model/RoomRateRoomSizeUnitTest.php
 test/Model/RoomRateTest.php
 test/Model/SSImportedListRecipientCreateParamsTest.php
 test/Model/SSOptInSourceTest.php
@@ -1755,6 +1803,7 @@ test/Model/WTAdvertisementCreditScanTest.php
 test/Model/WTAdvertisementCreditTest.php
 test/Model/WTAdvertisementCreditUpdateParamsTest.php
 test/Model/WTAgeRestrictionTest.php
+test/Model/WTAmenityAccessTest.php
 test/Model/WTAmenityCreateParamsTest.php
 test/Model/WTAmenityUpdateParamsTest.php
 test/Model/WTAndroidKeystoreResponseTest.php
@@ -1811,6 +1860,7 @@ test/Model/WTCustomerSearchByPhoneNumberTest.php
 test/Model/WTDiningCreateParamsTest.php
 test/Model/WTDiningUpdateParamsTest.php
 test/Model/WTDisclosureBasisTest.php
+test/Model/WTDressCodeTest.php
 test/Model/WTDynamicVoucherCreateParamsTest.php
 test/Model/WTDynamicVoucherRedemptionTest.php
 test/Model/WTDynamicVoucherRedemptionTransactionTypeTest.php
@@ -1864,6 +1914,9 @@ test/Model/WTGuestCreatePaymentIntentResponseTest.php
 test/Model/WTGuestDonationRequestTest.php
 test/Model/WTGuestDonationRequestTypeTest.php
 test/Model/WTGuestOrderReceiptTest.php
+test/Model/WTHoursSpecialDateTest.php
+test/Model/WTHoursTest.php
+test/Model/WTHoursWindowTest.php
 test/Model/WTImageGridCreateParamsTest.php
 test/Model/WTImageGridUpdateParamsTest.php
 test/Model/WTImportConsentBasisTest.php
@@ -1875,6 +1928,9 @@ test/Model/WTInfoGenesisLookupRequestErrorsTest.php
 test/Model/WTInfoGenesisRecordFilterParametersTest.php
 test/Model/WTInfoGenesisRoutingIDsTest.php
 test/Model/WTInfoGenesisUniquePostingIDsTest.php
+test/Model/WTItemActionTypeTest.php
+test/Model/WTItemBadgeTest.php
+test/Model/WTItemPhotoTest.php
 test/Model/WTLeadFiConsumerProfileAddressTest.php
 test/Model/WTLeadFiConsumerProfileAssetsTest.php
 test/Model/WTLeadFiConsumerProfileIncomeTest.php
@@ -1935,6 +1991,7 @@ test/Model/WTMessageInstanceTest.php
 test/Model/WTMessageTypeTest.php
 test/Model/WTNewsArticleCreateParamsTest.php
 test/Model/WTNewsArticleUpdateParamsTest.php
+test/Model/WTOpenNowTest.php
 test/Model/WTOptInListCreationParamsTest.php
 test/Model/WTOptInListTest.php
 test/Model/WTOrderLineItemTest.php
@@ -2019,8 +2076,10 @@ test/Model/WTRelatedItemUsageTest.php
 test/Model/WTRelatedItemsTest.php
 test/Model/WTRelatedItemsUpdateTest.php
 test/Model/WTRoleTest.php
+test/Model/WTRoomAmenityTest.php
 test/Model/WTRoomRateCreateParamsTest.php
 test/Model/WTRoomRateUpdateParamsTest.php
+test/Model/WTRoomSizeUnitTest.php
 test/Model/WTSMSAcquirePhoneNumberTest.php
 test/Model/WTSMSImportOptInListSubscribersTest.php
 test/Model/WTSMSImportedListCreateTest.php
@@ -2076,6 +2135,7 @@ test/Model/WTTrafficClassTest.php
 test/Model/WTTwilioRequestAuthyCodeTest.php
 test/Model/WTTwilioVerifyAuthyCodeResponseTest.php
 test/Model/WTTwilioVerifyAuthyCodeTest.php
+test/Model/WTVenueAgeLimitTest.php
 test/Model/WTVideoCreateParamsTest.php
 test/Model/WTVideoOrientationTest.php
 test/Model/WTVideoPlaybackSourceTest.php

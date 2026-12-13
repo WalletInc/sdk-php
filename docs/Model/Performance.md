@@ -9,6 +9,12 @@ Name | Type | Description | Notes
 **start_date_time** | **mixed** |  |
 **price** | **mixed** |  |
 **url** | **mixed** |  |
+**action_type** | [**\OpenAPI\Client\Model\AmenityActionType**](AmenityActionType.md) |  | [optional]
+**photos** | **mixed** |  | [optional]
+**badge** | [**\OpenAPI\Client\Model\AmenityBadge**](AmenityBadge.md) |  | [optional]
+**show_from** | **mixed** |  | [optional]
+**show_until** | **mixed** |  | [optional]
+**end_date_time** | **mixed** |  | [optional]
 **order_number** | **mixed** |  |
 **is_sold_out** | **mixed** | Denotes if the event has been sold out |
 **media_url** | **mixed** |  | [optional]

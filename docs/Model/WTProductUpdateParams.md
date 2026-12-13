@@ -15,6 +15,11 @@ Name | Type | Description | Notes
 **order_number** | **int** |  |
 **media_url** | **string** |  | [optional]
 **additional_info_url** | **mixed** |  | [optional]
+**action_type** | [**\OpenAPI\Client\Model\AmenityActionType**](AmenityActionType.md) |  | [optional]
+**photos** | **mixed** |  | [optional]
+**badge** | [**\OpenAPI\Client\Model\AmenityBadge**](AmenityBadge.md) |  | [optional]
+**show_from** | **mixed** |  | [optional]
+**show_until** | **mixed** |  | [optional]
 **price_amount** | **int** |  | [optional]
 **currency** | **mixed** |  | [optional]
 **is_buyable** | **bool** |  | [optional]

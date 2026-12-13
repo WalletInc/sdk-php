@@ -49,6 +49,7 @@ Name | Type | Description | Notes
 **is_dining** | **mixed** |  | [optional]
 **is_lounges** | **mixed** |  | [optional]
 **is_map_directions** | **mixed** |  | [optional]
+**business_hours** | [**\OpenAPI\Client\Model\AmenityHours**](AmenityHours.md) |  | [optional]
 **is_donation_enabled** | **mixed** |  | [optional]
 **donation_label** | [**\OpenAPI\Client\Model\WTWalletConfigurationSaveWalletRecordDonationLabel**](WTWalletConfigurationSaveWalletRecordDonationLabel.md) |  | [optional]
 **is_link_book** | **mixed** |  | [optional]

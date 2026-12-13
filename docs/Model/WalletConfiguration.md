@@ -49,6 +49,7 @@ Name | Type | Description | Notes
 **is_dining** | **mixed** |  |
 **is_lounges** | **mixed** |  |
 **is_map_directions** | **mixed** |  |
+**business_hours** | [**\OpenAPI\Client\Model\AmenityHours**](AmenityHours.md) |  | [optional]
 **is_donation_enabled** | **mixed** |  |
 **donation_label** | [**\OpenAPI\Client\Model\WTWalletConfigurationSaveWalletRecordDonationLabel**](WTWalletConfigurationSaveWalletRecordDonationLabel.md) |  | [optional]
 **is_link_book** | **mixed** |  |
@@ -108,6 +109,7 @@ Name | Type | Description | Notes
 **desktop_frame_background_color** | **mixed** |  | [optional]
 **desktop_frame_background_image_url** | **mixed** |  | [optional]
 **desktop_frame_byline** | **mixed** |  | [optional]
+**open_now** | [**\OpenAPI\Client\Model\AmenityOpenNow**](AmenityOpenNow.md) |  | [optional]
 **id** | **string** |  |
 **created_at** | **mixed** |  |
 **updated_at** | **mixed** |  |
