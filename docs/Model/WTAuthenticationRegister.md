@@ -36,6 +36,7 @@ Name | Type | Description | Notes
 **ga_measurement_id** | **mixed** |  | [optional]
 **ads_consent_declined** | **mixed** |  | [optional]
 **recaptcha_token** | **mixed** |  | [optional]
+**turnstile_token** | **mixed** |  | [optional]
 **affiliate_id** | **mixed** |  | [optional]
 **first_promoter_tracking_id** | **mixed** |  | [optional]
 **first_promoter_affiliate_id** | **mixed** |  | [optional]
