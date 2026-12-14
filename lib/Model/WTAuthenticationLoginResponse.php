@@ -13,7 +13,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T12:12:25.538Z
+ * Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T16:03:03.742Z
  *
  * The version of the OpenAPI document: 2.75.0
  * Contact: development@wallet.inc
@@ -73,7 +73,8 @@ class WTAuthenticationLoginResponse implements ModelInterface, ArrayAccess, \Jso
         'merchant_name' => 'mixed',
         'merchant_currency_abbreviation' => 'mixed',
         'merchant_industry' => 'mixed',
-        'custom_domain' => 'mixed'
+        'custom_domain' => 'mixed',
+        'mfa_setup_required' => 'mixed'
     ];
 
     /**
@@ -99,7 +100,8 @@ class WTAuthenticationLoginResponse implements ModelInterface, ArrayAccess, \Jso
         'merchant_name' => null,
         'merchant_currency_abbreviation' => null,
         'merchant_industry' => null,
-        'custom_domain' => null
+        'custom_domain' => null,
+        'mfa_setup_required' => null
     ];
 
     /**
@@ -123,7 +125,8 @@ class WTAuthenticationLoginResponse implements ModelInterface, ArrayAccess, \Jso
         'merchant_name' => true,
         'merchant_currency_abbreviation' => true,
         'merchant_industry' => true,
-        'custom_domain' => true
+        'custom_domain' => true,
+        'mfa_setup_required' => true
     ];
 
     /**
@@ -227,7 +230,8 @@ class WTAuthenticationLoginResponse implements ModelInterface, ArrayAccess, \Jso
         'merchant_name' => 'merchantName',
         'merchant_currency_abbreviation' => 'merchantCurrencyAbbreviation',
         'merchant_industry' => 'merchantIndustry',
-        'custom_domain' => 'customDomain'
+        'custom_domain' => 'customDomain',
+        'mfa_setup_required' => 'mfaSetupRequired'
     ];
 
     /**
@@ -251,7 +255,8 @@ class WTAuthenticationLoginResponse implements ModelInterface, ArrayAccess, \Jso
         'merchant_name' => 'setMerchantName',
         'merchant_currency_abbreviation' => 'setMerchantCurrencyAbbreviation',
         'merchant_industry' => 'setMerchantIndustry',
-        'custom_domain' => 'setCustomDomain'
+        'custom_domain' => 'setCustomDomain',
+        'mfa_setup_required' => 'setMfaSetupRequired'
     ];
 
     /**
@@ -275,7 +280,8 @@ class WTAuthenticationLoginResponse implements ModelInterface, ArrayAccess, \Jso
         'merchant_name' => 'getMerchantName',
         'merchant_currency_abbreviation' => 'getMerchantCurrencyAbbreviation',
         'merchant_industry' => 'getMerchantIndustry',
-        'custom_domain' => 'getCustomDomain'
+        'custom_domain' => 'getCustomDomain',
+        'mfa_setup_required' => 'getMfaSetupRequired'
     ];
 
     /**
@@ -351,6 +357,7 @@ class WTAuthenticationLoginResponse implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('merchant_currency_abbreviation', $data ?? [], null);
         $this->setIfExists('merchant_industry', $data ?? [], null);
         $this->setIfExists('custom_domain', $data ?? [], null);
+        $this->setIfExists('mfa_setup_required', $data ?? [], null);
     }
 
     /**
@@ -977,6 +984,40 @@ class WTAuthenticationLoginResponse implements ModelInterface, ArrayAccess, \Jso
             }
         }
         $this->container['custom_domain'] = $custom_domain;
+
+        return $this;
+    }
+
+    /**
+     * Gets mfa_setup_required
+     *
+     * @return mixed|null
+     */
+    public function getMfaSetupRequired()
+    {
+        return $this->container['mfa_setup_required'];
+    }
+
+    /**
+     * Sets mfa_setup_required
+     *
+     * @param mixed|null $mfa_setup_required mfa_setup_required
+     *
+     * @return self
+     */
+    public function setMfaSetupRequired($mfa_setup_required)
+    {
+        if (is_null($mfa_setup_required)) {
+            array_push($this->openAPINullablesSetToNull, 'mfa_setup_required');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('mfa_setup_required', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['mfa_setup_required'] = $mfa_setup_required;
 
         return $this;
     }

@@ -13,7 +13,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T12:12:25.538Z
+ * Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T16:03:03.742Z
  *
  * The version of the OpenAPI document: 2.75.0
  * Contact: development@wallet.inc
@@ -61,7 +61,8 @@ class FalsumField implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'name' => 'mixed',
         'message' => 'mixed',
-        'value' => 'mixed'
+        'value' => 'mixed',
+        'code' => 'mixed'
     ];
 
     /**
@@ -74,7 +75,8 @@ class FalsumField implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'name' => null,
         'message' => null,
-        'value' => null
+        'value' => null,
+        'code' => null
     ];
 
     /**
@@ -85,7 +87,8 @@ class FalsumField implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'name' => true,
         'message' => true,
-        'value' => true
+        'value' => true,
+        'code' => true
     ];
 
     /**
@@ -176,7 +179,8 @@ class FalsumField implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'name' => 'name',
         'message' => 'message',
-        'value' => 'value'
+        'value' => 'value',
+        'code' => 'code'
     ];
 
     /**
@@ -187,7 +191,8 @@ class FalsumField implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'name' => 'setName',
         'message' => 'setMessage',
-        'value' => 'setValue'
+        'value' => 'setValue',
+        'code' => 'setCode'
     ];
 
     /**
@@ -198,7 +203,8 @@ class FalsumField implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'name' => 'getName',
         'message' => 'getMessage',
-        'value' => 'getValue'
+        'value' => 'getValue',
+        'code' => 'getCode'
     ];
 
     /**
@@ -261,6 +267,7 @@ class FalsumField implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('message', $data ?? [], null);
         $this->setIfExists('value', $data ?? [], null);
+        $this->setIfExists('code', $data ?? [], null);
     }
 
     /**
@@ -412,6 +419,40 @@ class FalsumField implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['value'] = $value;
+
+        return $this;
+    }
+
+    /**
+     * Gets code
+     *
+     * @return mixed|null
+     */
+    public function getCode()
+    {
+        return $this->container['code'];
+    }
+
+    /**
+     * Sets code
+     *
+     * @param mixed|null $code A machine-readable reason, when the API gives one (e.g. `MFA_REQUIRED`). Branch on this, not on the message.
+     *
+     * @return self
+     */
+    public function setCode($code)
+    {
+        if (is_null($code)) {
+            array_push($this->openAPINullablesSetToNull, 'code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('code', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['code'] = $code;
 
         return $this;
     }

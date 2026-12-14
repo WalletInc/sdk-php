@@ -13,7 +13,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T12:12:25.538Z
+ * Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T16:03:03.742Z
  *
  * The version of the OpenAPI document: 2.75.0
  * Contact: development@wallet.inc
@@ -60,7 +60,8 @@ class FalsumError implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'message' => 'mixed',
-        'fields' => 'mixed'
+        'fields' => 'mixed',
+        'mfa_challenge' => 'mixed'
     ];
 
     /**
@@ -72,7 +73,8 @@ class FalsumError implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'message' => null,
-        'fields' => null
+        'fields' => null,
+        'mfa_challenge' => null
     ];
 
     /**
@@ -82,7 +84,8 @@ class FalsumError implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'message' => true,
-        'fields' => true
+        'fields' => true,
+        'mfa_challenge' => true
     ];
 
     /**
@@ -172,7 +175,8 @@ class FalsumError implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'message' => 'message',
-        'fields' => 'fields'
+        'fields' => 'fields',
+        'mfa_challenge' => 'mfaChallenge'
     ];
 
     /**
@@ -182,7 +186,8 @@ class FalsumError implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'message' => 'setMessage',
-        'fields' => 'setFields'
+        'fields' => 'setFields',
+        'mfa_challenge' => 'setMfaChallenge'
     ];
 
     /**
@@ -192,7 +197,8 @@ class FalsumError implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'message' => 'getMessage',
-        'fields' => 'getFields'
+        'fields' => 'getFields',
+        'mfa_challenge' => 'getMfaChallenge'
     ];
 
     /**
@@ -254,6 +260,7 @@ class FalsumError implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('message', $data ?? [], null);
         $this->setIfExists('fields', $data ?? [], null);
+        $this->setIfExists('mfa_challenge', $data ?? [], null);
     }
 
     /**
@@ -368,6 +375,40 @@ class FalsumError implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['fields'] = $fields;
+
+        return $this;
+    }
+
+    /**
+     * Gets mfa_challenge
+     *
+     * @return mixed|null
+     */
+    public function getMfaChallenge()
+    {
+        return $this->container['mfa_challenge'];
+    }
+
+    /**
+     * Sets mfa_challenge
+     *
+     * @param mixed|null $mfa_challenge Two-factor sign-in only: the single-use challenge to send to `POST /authentication/login/mfa` with the code
+     *
+     * @return self
+     */
+    public function setMfaChallenge($mfa_challenge)
+    {
+        if (is_null($mfa_challenge)) {
+            array_push($this->openAPINullablesSetToNull, 'mfa_challenge');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('mfa_challenge', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['mfa_challenge'] = $mfa_challenge;
 
         return $this;
     }

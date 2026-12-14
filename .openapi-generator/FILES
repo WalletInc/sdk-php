@@ -361,6 +361,7 @@ docs/Model/WTAuthenticationCheckSessionTokenStatusResponse.md
 docs/Model/WTAuthenticationForgotPassword.md
 docs/Model/WTAuthenticationLoginRequest.md
 docs/Model/WTAuthenticationLoginResponse.md
+docs/Model/WTAuthenticationLoginSecondFactorRequest.md
 docs/Model/WTAuthenticationRegister.md
 docs/Model/WTAuthenticationRequestResetPassword.md
 docs/Model/WTAuthenticationResetPassword.md
@@ -687,6 +688,11 @@ docs/Model/WTTrafficClass.md
 docs/Model/WTTwilioRequestAuthyCode.md
 docs/Model/WTTwilioVerifyAuthyCode.md
 docs/Model/WTTwilioVerifyAuthyCodeResponse.md
+docs/Model/WTTwoFactorCode.md
+docs/Model/WTTwoFactorDisable.md
+docs/Model/WTTwoFactorRecoveryCodes.md
+docs/Model/WTTwoFactorSetup.md
+docs/Model/WTTwoFactorStatus.md
 docs/Model/WTVenueAgeLimit.md
 docs/Model/WTVideoCreateParams.md
 docs/Model/WTVideoOrientation.md
@@ -1091,6 +1097,7 @@ lib/Model/WTAuthenticationCheckSessionTokenStatusResponse.php
 lib/Model/WTAuthenticationForgotPassword.php
 lib/Model/WTAuthenticationLoginRequest.php
 lib/Model/WTAuthenticationLoginResponse.php
+lib/Model/WTAuthenticationLoginSecondFactorRequest.php
 lib/Model/WTAuthenticationRegister.php
 lib/Model/WTAuthenticationRequestResetPassword.php
 lib/Model/WTAuthenticationResetPassword.php
@@ -1417,6 +1424,11 @@ lib/Model/WTTrafficClass.php
 lib/Model/WTTwilioRequestAuthyCode.php
 lib/Model/WTTwilioVerifyAuthyCode.php
 lib/Model/WTTwilioVerifyAuthyCodeResponse.php
+lib/Model/WTTwoFactorCode.php
+lib/Model/WTTwoFactorDisable.php
+lib/Model/WTTwoFactorRecoveryCodes.php
+lib/Model/WTTwoFactorSetup.php
+lib/Model/WTTwoFactorStatus.php
 lib/Model/WTVenueAgeLimit.php
 lib/Model/WTVideoCreateParams.php
 lib/Model/WTVideoOrientation.php
@@ -1818,6 +1830,7 @@ test/Model/WTAuthenticationCheckSessionTokenStatusResponseTest.php
 test/Model/WTAuthenticationForgotPasswordTest.php
 test/Model/WTAuthenticationLoginRequestTest.php
 test/Model/WTAuthenticationLoginResponseTest.php
+test/Model/WTAuthenticationLoginSecondFactorRequestTest.php
 test/Model/WTAuthenticationRegisterTest.php
 test/Model/WTAuthenticationRequestResetPasswordTest.php
 test/Model/WTAuthenticationResetPasswordTest.php
@@ -2144,6 +2157,11 @@ test/Model/WTTrafficClassTest.php
 test/Model/WTTwilioRequestAuthyCodeTest.php
 test/Model/WTTwilioVerifyAuthyCodeResponseTest.php
 test/Model/WTTwilioVerifyAuthyCodeTest.php
+test/Model/WTTwoFactorCodeTest.php
+test/Model/WTTwoFactorDisableTest.php
+test/Model/WTTwoFactorRecoveryCodesTest.php
+test/Model/WTTwoFactorSetupTest.php
+test/Model/WTTwoFactorStatusTest.php
 test/Model/WTVenueAgeLimitTest.php
 test/Model/WTVideoCreateParamsTest.php
 test/Model/WTVideoOrientationTest.php
