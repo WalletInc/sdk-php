@@ -12,7 +12,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T16:03:03.742Z
+ * Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-15T15:29:32.533Z
  *
  * The version of the OpenAPI document: 2.75.0
  * Contact: development@wallet.inc
@@ -2886,15 +2886,16 @@ class AuthenticationApi
      *
      * Start two-factor setup
      *
+     * @param  \OpenAPI\Client\Model\WTTwoFactorSetupRequest $wt_two_factor_setup_request wt_two_factor_setup_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['twoFactorSetup'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\WTTwoFactorSetup|\OpenAPI\Client\Model\AuthError|\OpenAPI\Client\Model\FalsumError|\OpenAPI\Client\Model\InternalServerError500
      */
-    public function twoFactorSetup(string $contentType = self::contentTypes['twoFactorSetup'][0])
+    public function twoFactorSetup($wt_two_factor_setup_request = null, string $contentType = self::contentTypes['twoFactorSetup'][0])
     {
-        list($response) = $this->twoFactorSetupWithHttpInfo($contentType);
+        list($response) = $this->twoFactorSetupWithHttpInfo($wt_two_factor_setup_request, $contentType);
         return $response;
     }
 
@@ -2903,15 +2904,16 @@ class AuthenticationApi
      *
      * Start two-factor setup
      *
+     * @param  \OpenAPI\Client\Model\WTTwoFactorSetupRequest $wt_two_factor_setup_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['twoFactorSetup'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\WTTwoFactorSetup|\OpenAPI\Client\Model\AuthError|\OpenAPI\Client\Model\FalsumError|\OpenAPI\Client\Model\InternalServerError500, HTTP status code, HTTP response headers (array of strings)
      */
-    public function twoFactorSetupWithHttpInfo(string $contentType = self::contentTypes['twoFactorSetup'][0])
+    public function twoFactorSetupWithHttpInfo($wt_two_factor_setup_request = null, string $contentType = self::contentTypes['twoFactorSetup'][0])
     {
-        $request = $this->twoFactorSetupRequest($contentType);
+        $request = $this->twoFactorSetupRequest($wt_two_factor_setup_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3131,14 +3133,15 @@ class AuthenticationApi
      *
      * Start two-factor setup
      *
+     * @param  \OpenAPI\Client\Model\WTTwoFactorSetupRequest $wt_two_factor_setup_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['twoFactorSetup'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function twoFactorSetupAsync(string $contentType = self::contentTypes['twoFactorSetup'][0])
+    public function twoFactorSetupAsync($wt_two_factor_setup_request = null, string $contentType = self::contentTypes['twoFactorSetup'][0])
     {
-        return $this->twoFactorSetupAsyncWithHttpInfo($contentType)
+        return $this->twoFactorSetupAsyncWithHttpInfo($wt_two_factor_setup_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3151,15 +3154,16 @@ class AuthenticationApi
      *
      * Start two-factor setup
      *
+     * @param  \OpenAPI\Client\Model\WTTwoFactorSetupRequest $wt_two_factor_setup_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['twoFactorSetup'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function twoFactorSetupAsyncWithHttpInfo(string $contentType = self::contentTypes['twoFactorSetup'][0])
+    public function twoFactorSetupAsyncWithHttpInfo($wt_two_factor_setup_request = null, string $contentType = self::contentTypes['twoFactorSetup'][0])
     {
         $returnType = '\OpenAPI\Client\Model\WTTwoFactorSetup';
-        $request = $this->twoFactorSetupRequest($contentType);
+        $request = $this->twoFactorSetupRequest($wt_two_factor_setup_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3200,13 +3204,15 @@ class AuthenticationApi
     /**
      * Create request for operation 'twoFactorSetup'
      *
+     * @param  \OpenAPI\Client\Model\WTTwoFactorSetupRequest $wt_two_factor_setup_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['twoFactorSetup'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function twoFactorSetupRequest(string $contentType = self::contentTypes['twoFactorSetup'][0])
+    public function twoFactorSetupRequest($wt_two_factor_setup_request = null, string $contentType = self::contentTypes['twoFactorSetup'][0])
     {
+
 
 
         $resourcePath = '/authentication/mfa/setup';
@@ -3227,7 +3233,14 @@ class AuthenticationApi
         );
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($wt_two_factor_setup_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($wt_two_factor_setup_request));
+            } else {
+                $httpBody = $wt_two_factor_setup_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

@@ -413,7 +413,7 @@ try {
 ## `twoFactorSetup()`
 
 ```php
-twoFactorSetup(): \OpenAPI\Client\Model\WTTwoFactorSetup
+twoFactorSetup($wt_two_factor_setup_request): \OpenAPI\Client\Model\WTTwoFactorSetup
 ```
 
 Start two-factor setup
@@ -437,9 +437,10 @@ $apiInstance = new OpenAPI\Client\Api\AuthenticationApi(
     new GuzzleHttp\Client(),
     $config
 );
+$wt_two_factor_setup_request = new \OpenAPI\Client\Model\WTTwoFactorSetupRequest(); // \OpenAPI\Client\Model\WTTwoFactorSetupRequest
 
 try {
-    $result = $apiInstance->twoFactorSetup();
+    $result = $apiInstance->twoFactorSetup($wt_two_factor_setup_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AuthenticationApi->twoFactorSetup: ', $e->getMessage(), PHP_EOL;
@@ -448,7 +449,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **wt_two_factor_setup_request** | [**\OpenAPI\Client\Model\WTTwoFactorSetupRequest**](../Model/WTTwoFactorSetupRequest.md)|  | [optional] |
 
 ### Return type
 
@@ -460,7 +463,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

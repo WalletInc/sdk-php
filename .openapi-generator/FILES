@@ -692,6 +692,7 @@ docs/Model/WTTwoFactorCode.md
 docs/Model/WTTwoFactorDisable.md
 docs/Model/WTTwoFactorRecoveryCodes.md
 docs/Model/WTTwoFactorSetup.md
+docs/Model/WTTwoFactorSetupRequest.md
 docs/Model/WTTwoFactorStatus.md
 docs/Model/WTVenueAgeLimit.md
 docs/Model/WTVideoCreateParams.md
@@ -1428,6 +1429,7 @@ lib/Model/WTTwoFactorCode.php
 lib/Model/WTTwoFactorDisable.php
 lib/Model/WTTwoFactorRecoveryCodes.php
 lib/Model/WTTwoFactorSetup.php
+lib/Model/WTTwoFactorSetupRequest.php
 lib/Model/WTTwoFactorStatus.php
 lib/Model/WTVenueAgeLimit.php
 lib/Model/WTVideoCreateParams.php
@@ -2160,6 +2162,7 @@ test/Model/WTTwilioVerifyAuthyCodeTest.php
 test/Model/WTTwoFactorCodeTest.php
 test/Model/WTTwoFactorDisableTest.php
 test/Model/WTTwoFactorRecoveryCodesTest.php
+test/Model/WTTwoFactorSetupRequestTest.php
 test/Model/WTTwoFactorSetupTest.php
 test/Model/WTTwoFactorStatusTest.php
 test/Model/WTVenueAgeLimitTest.php
