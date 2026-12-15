@@ -144,7 +144,7 @@ No authorization required
 ## `createEmployeeVCard()`
 
 ```php
-createEmployeeVCard($id): string
+createEmployeeVCard($id): mixed
 ```
 
 Download a representative's Virtual Business Card
@@ -180,7 +180,7 @@ try {
 
 ### Return type
 
-**string**
+**mixed**
 
 ### Authorization
 
