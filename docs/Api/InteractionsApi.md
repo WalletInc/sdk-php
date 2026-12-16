@@ -1074,7 +1074,7 @@ No authorization required
 ## `identifyItem()`
 
 ```php
-identifyItem($item_id, $is_refresh, $phone_verification_token, $referrer): mixed
+identifyItem($item_id, $is_refresh, $phone_verification_token, $referrer, $home_template): mixed
 ```
 
 Identify item
@@ -1096,9 +1096,10 @@ $item_id = 'item_id_example'; // string
 $is_refresh = True; // bool
 $phone_verification_token = 'phone_verification_token_example'; // string
 $referrer = 'referrer_example'; // string
+$home_template = 'home_template_example'; // string | KAN-1353: the admin preview's home layout. Only \"creator\" has an effect (the home read then carries CreatorHome before the merchant saves the template); any other value is ignored.
 
 try {
-    $result = $apiInstance->identifyItem($item_id, $is_refresh, $phone_verification_token, $referrer);
+    $result = $apiInstance->identifyItem($item_id, $is_refresh, $phone_verification_token, $referrer, $home_template);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InteractionsApi->identifyItem: ', $e->getMessage(), PHP_EOL;
@@ -1113,6 +1114,7 @@ try {
 | **is_refresh** | **bool**|  | [optional] |
 | **phone_verification_token** | **string**|  | [optional] |
 | **referrer** | **string**|  | [optional] |
+| **home_template** | **string**| KAN-1353: the admin preview&#39;s home layout. Only \&quot;creator\&quot; has an effect (the home read then carries CreatorHome before the merchant saves the template); any other value is ignored. | [optional] |
 
 ### Return type
 
