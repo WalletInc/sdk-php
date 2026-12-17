@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**username** | **mixed** |  |
+**username** | **mixed** |  | [optional]
 **password** | **mixed** |  |
-**turnstile_token** | **string** |  | [optional]
 **token** | **mixed** |  |
+**turnstile_token** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

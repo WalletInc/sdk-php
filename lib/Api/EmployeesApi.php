@@ -12,7 +12,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.76.1**, built 2026-12-17T22:45:11.110Z
+ * Wallet Inc. API reference.  **Spec version 2.76.1**, built 2026-12-17T23:42:37.301Z
  *
  * The version of the OpenAPI document: 2.76.1
  * Contact: development@wallet.inc
@@ -3144,7 +3144,7 @@ class EmployeesApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\Webpage[]|\OpenAPI\Client\Model\AuthError|\OpenAPI\Client\Model\FalsumError|\OpenAPI\Client\Model\InternalServerError500
+     * @return mixed|\OpenAPI\Client\Model\AuthError|\OpenAPI\Client\Model\FalsumError|\OpenAPI\Client\Model\InternalServerError500
      */
     public function loadWebpagesOfEmployee(string $contentType = self::contentTypes['loadWebpagesOfEmployee'][0])
     {
@@ -3161,7 +3161,7 @@ class EmployeesApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\Webpage[]|\OpenAPI\Client\Model\AuthError|\OpenAPI\Client\Model\FalsumError|\OpenAPI\Client\Model\InternalServerError500, HTTP status code, HTTP response headers (array of strings)
+     * @return array of mixed|\OpenAPI\Client\Model\AuthError|\OpenAPI\Client\Model\FalsumError|\OpenAPI\Client\Model\InternalServerError500, HTTP status code, HTTP response headers (array of strings)
      */
     public function loadWebpagesOfEmployeeWithHttpInfo(string $contentType = self::contentTypes['loadWebpagesOfEmployee'][0])
     {
@@ -3204,11 +3204,11 @@ class EmployeesApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\OpenAPI\Client\Model\Webpage[]' === '\SplFileObject') {
+                    if ('mixed' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\OpenAPI\Client\Model\Webpage[]' !== 'string') {
+                        if ('mixed' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -3226,7 +3226,7 @@ class EmployeesApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\OpenAPI\Client\Model\Webpage[]', []),
+                        ObjectSerializer::deserialize($content, 'mixed', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -3313,7 +3313,7 @@ class EmployeesApi
                     ];
             }
 
-            $returnType = '\OpenAPI\Client\Model\Webpage[]';
+            $returnType = 'mixed';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -3346,7 +3346,7 @@ class EmployeesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\Webpage[]',
+                        'mixed',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3412,7 +3412,7 @@ class EmployeesApi
      */
     public function loadWebpagesOfEmployeeAsyncWithHttpInfo(string $contentType = self::contentTypes['loadWebpagesOfEmployee'][0])
     {
-        $returnType = '\OpenAPI\Client\Model\Webpage[]';
+        $returnType = 'mixed';
         $request = $this->loadWebpagesOfEmployeeRequest($contentType);
 
         return $this->client

@@ -447,7 +447,7 @@ This endpoint does not need any parameter.
 ## `loadWebpagesOfEmployee()`
 
 ```php
-loadWebpagesOfEmployee(): \OpenAPI\Client\Model\Webpage[]
+loadWebpagesOfEmployee(): mixed
 ```
 
 Get employee's permissions
@@ -486,7 +486,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Webpage[]**](../Model/Webpage.md)
+**mixed**
 
 ### Authorization
 

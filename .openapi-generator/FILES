@@ -364,8 +364,10 @@ docs/Model/WTAuthenticationLoginResponse.md
 docs/Model/WTAuthenticationLoginSecondFactorRequest.md
 docs/Model/WTAuthenticationRegister.md
 docs/Model/WTAuthenticationRequestResetPassword.md
+docs/Model/WTAuthenticationResendVerification.md
 docs/Model/WTAuthenticationResetPassword.md
 docs/Model/WTAuthenticationSSOLoginForDiscourse.md
+docs/Model/WTAuthenticationVerifyEmail.md
 docs/Model/WTAutoResponder.md
 docs/Model/WTAutoResponderCreateParams.md
 docs/Model/WTAutoResponderHit.md
@@ -1101,8 +1103,10 @@ lib/Model/WTAuthenticationLoginResponse.php
 lib/Model/WTAuthenticationLoginSecondFactorRequest.php
 lib/Model/WTAuthenticationRegister.php
 lib/Model/WTAuthenticationRequestResetPassword.php
+lib/Model/WTAuthenticationResendVerification.php
 lib/Model/WTAuthenticationResetPassword.php
 lib/Model/WTAuthenticationSSOLoginForDiscourse.php
+lib/Model/WTAuthenticationVerifyEmail.php
 lib/Model/WTAutoResponder.php
 lib/Model/WTAutoResponderCreateParams.php
 lib/Model/WTAutoResponderHit.php
@@ -1835,8 +1839,10 @@ test/Model/WTAuthenticationLoginResponseTest.php
 test/Model/WTAuthenticationLoginSecondFactorRequestTest.php
 test/Model/WTAuthenticationRegisterTest.php
 test/Model/WTAuthenticationRequestResetPasswordTest.php
+test/Model/WTAuthenticationResendVerificationTest.php
 test/Model/WTAuthenticationResetPasswordTest.php
 test/Model/WTAuthenticationSSOLoginForDiscourseTest.php
+test/Model/WTAuthenticationVerifyEmailTest.php
 test/Model/WTAutoResponderCreateParamsTest.php
 test/Model/WTAutoResponderHitOutcomeTest.php
 test/Model/WTAutoResponderHitTest.php

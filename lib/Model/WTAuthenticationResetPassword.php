@@ -13,7 +13,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.76.1**, built 2026-12-17T22:45:11.110Z
+ * Wallet Inc. API reference.  **Spec version 2.76.1**, built 2026-12-17T23:42:37.301Z
  *
  * The version of the OpenAPI document: 2.76.1
  * Contact: development@wallet.inc
@@ -60,8 +60,8 @@ class WTAuthenticationResetPassword implements ModelInterface, ArrayAccess, \Jso
     protected static $openAPITypes = [
         'username' => 'mixed',
         'password' => 'mixed',
-        'turnstile_token' => 'string',
-        'token' => 'mixed'
+        'token' => 'mixed',
+        'turnstile_token' => 'string'
     ];
 
     /**
@@ -74,8 +74,8 @@ class WTAuthenticationResetPassword implements ModelInterface, ArrayAccess, \Jso
     protected static $openAPIFormats = [
         'username' => null,
         'password' => null,
-        'turnstile_token' => null,
-        'token' => null
+        'token' => null,
+        'turnstile_token' => null
     ];
 
     /**
@@ -86,8 +86,8 @@ class WTAuthenticationResetPassword implements ModelInterface, ArrayAccess, \Jso
     protected static array $openAPINullables = [
         'username' => true,
         'password' => true,
-        'turnstile_token' => false,
-        'token' => true
+        'token' => true,
+        'turnstile_token' => false
     ];
 
     /**
@@ -178,8 +178,8 @@ class WTAuthenticationResetPassword implements ModelInterface, ArrayAccess, \Jso
     protected static $attributeMap = [
         'username' => 'username',
         'password' => 'password',
-        'turnstile_token' => 'turnstile_token',
-        'token' => 'token'
+        'token' => 'token',
+        'turnstile_token' => 'turnstile_token'
     ];
 
     /**
@@ -190,8 +190,8 @@ class WTAuthenticationResetPassword implements ModelInterface, ArrayAccess, \Jso
     protected static $setters = [
         'username' => 'setUsername',
         'password' => 'setPassword',
-        'turnstile_token' => 'setTurnstileToken',
-        'token' => 'setToken'
+        'token' => 'setToken',
+        'turnstile_token' => 'setTurnstileToken'
     ];
 
     /**
@@ -202,8 +202,8 @@ class WTAuthenticationResetPassword implements ModelInterface, ArrayAccess, \Jso
     protected static $getters = [
         'username' => 'getUsername',
         'password' => 'getPassword',
-        'turnstile_token' => 'getTurnstileToken',
-        'token' => 'getToken'
+        'token' => 'getToken',
+        'turnstile_token' => 'getTurnstileToken'
     ];
 
     /**
@@ -265,8 +265,8 @@ class WTAuthenticationResetPassword implements ModelInterface, ArrayAccess, \Jso
     {
         $this->setIfExists('username', $data ?? [], null);
         $this->setIfExists('password', $data ?? [], null);
-        $this->setIfExists('turnstile_token', $data ?? [], null);
         $this->setIfExists('token', $data ?? [], null);
+        $this->setIfExists('turnstile_token', $data ?? [], null);
     }
 
     /**
@@ -296,13 +296,6 @@ class WTAuthenticationResetPassword implements ModelInterface, ArrayAccess, \Jso
     {
         $invalidProperties = [];
 
-        if ($this->container['username'] === null) {
-            $invalidProperties[] = "'username' can't be null";
-        }
-        if ((mb_strlen($this->container['username']) < 1)) {
-            $invalidProperties[] = "invalid value for 'username', the character length must be bigger than or equal to 1.";
-        }
-
         if ($this->container['password'] === null) {
             $invalidProperties[] = "'password' can't be null";
         }
@@ -313,6 +306,10 @@ class WTAuthenticationResetPassword implements ModelInterface, ArrayAccess, \Jso
         if ($this->container['token'] === null) {
             $invalidProperties[] = "'token' can't be null";
         }
+        if ((mb_strlen($this->container['token']) < 1)) {
+            $invalidProperties[] = "invalid value for 'token', the character length must be bigger than or equal to 1.";
+        }
+
         return $invalidProperties;
     }
 
@@ -331,7 +328,7 @@ class WTAuthenticationResetPassword implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets username
      *
-     * @return mixed
+     * @return mixed|null
      */
     public function getUsername()
     {
@@ -341,7 +338,7 @@ class WTAuthenticationResetPassword implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets username
      *
-     * @param mixed $username username
+     * @param mixed|null $username username
      *
      * @return self
      */
@@ -357,11 +354,6 @@ class WTAuthenticationResetPassword implements ModelInterface, ArrayAccess, \Jso
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($username) && (mb_strlen($username) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $username when calling WTAuthenticationResetPassword., must be bigger than or equal to 1.');
-        }
-
         $this->container['username'] = $username;
 
         return $this;
@@ -407,33 +399,6 @@ class WTAuthenticationResetPassword implements ModelInterface, ArrayAccess, \Jso
     }
 
     /**
-     * Gets turnstile_token
-     *
-     * @return string|null
-     */
-    public function getTurnstileToken()
-    {
-        return $this->container['turnstile_token'];
-    }
-
-    /**
-     * Sets turnstile_token
-     *
-     * @param string|null $turnstile_token turnstile_token
-     *
-     * @return self
-     */
-    public function setTurnstileToken($turnstile_token)
-    {
-        if (is_null($turnstile_token)) {
-            throw new \InvalidArgumentException('non-nullable turnstile_token cannot be null');
-        }
-        $this->container['turnstile_token'] = $turnstile_token;
-
-        return $this;
-    }
-
-    /**
      * Gets token
      *
      * @return mixed
@@ -462,7 +427,39 @@ class WTAuthenticationResetPassword implements ModelInterface, ArrayAccess, \Jso
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+
+        if (!is_null($token) && (mb_strlen($token) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $token when calling WTAuthenticationResetPassword., must be bigger than or equal to 1.');
+        }
+
         $this->container['token'] = $token;
+
+        return $this;
+    }
+
+    /**
+     * Gets turnstile_token
+     *
+     * @return string|null
+     */
+    public function getTurnstileToken()
+    {
+        return $this->container['turnstile_token'];
+    }
+
+    /**
+     * Sets turnstile_token
+     *
+     * @param string|null $turnstile_token turnstile_token
+     *
+     * @return self
+     */
+    public function setTurnstileToken($turnstile_token)
+    {
+        if (is_null($turnstile_token)) {
+            throw new \InvalidArgumentException('non-nullable turnstile_token cannot be null');
+        }
+        $this->container['turnstile_token'] = $turnstile_token;
 
         return $this;
     }
