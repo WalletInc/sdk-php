@@ -12,7 +12,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-18T13:53:23.746Z
+ * Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-18T14:26:46.939Z
  *
  * The version of the OpenAPI document: 2.76.2
  * Contact: development@wallet.inc

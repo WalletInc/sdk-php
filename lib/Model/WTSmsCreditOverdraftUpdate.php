@@ -13,7 +13,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-18T13:53:23.746Z
+ * Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-18T14:26:46.939Z
  *
  * The version of the OpenAPI document: 2.76.2
  * Contact: development@wallet.inc
@@ -58,7 +58,8 @@ class WTSmsCreditOverdraftUpdate implements ModelInterface, ArrayAccess, \JsonSe
       * @var string[]
       */
     protected static $openAPITypes = [
-        'overdraft' => 'mixed'
+        'overdraft' => 'mixed',
+        'reason' => 'mixed'
     ];
 
     /**
@@ -69,7 +70,8 @@ class WTSmsCreditOverdraftUpdate implements ModelInterface, ArrayAccess, \JsonSe
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'overdraft' => 'double'
+        'overdraft' => 'double',
+        'reason' => null
     ];
 
     /**
@@ -78,7 +80,8 @@ class WTSmsCreditOverdraftUpdate implements ModelInterface, ArrayAccess, \JsonSe
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'overdraft' => true
+        'overdraft' => true,
+        'reason' => true
     ];
 
     /**
@@ -167,7 +170,8 @@ class WTSmsCreditOverdraftUpdate implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $attributeMap = [
-        'overdraft' => 'overdraft'
+        'overdraft' => 'overdraft',
+        'reason' => 'reason'
     ];
 
     /**
@@ -176,7 +180,8 @@ class WTSmsCreditOverdraftUpdate implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $setters = [
-        'overdraft' => 'setOverdraft'
+        'overdraft' => 'setOverdraft',
+        'reason' => 'setReason'
     ];
 
     /**
@@ -185,7 +190,8 @@ class WTSmsCreditOverdraftUpdate implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $getters = [
-        'overdraft' => 'getOverdraft'
+        'overdraft' => 'getOverdraft',
+        'reason' => 'getReason'
     ];
 
     /**
@@ -246,6 +252,7 @@ class WTSmsCreditOverdraftUpdate implements ModelInterface, ArrayAccess, \JsonSe
     public function __construct(array $data = null)
     {
         $this->setIfExists('overdraft', $data ?? [], null);
+        $this->setIfExists('reason', $data ?? [], null);
     }
 
     /**
@@ -323,6 +330,40 @@ class WTSmsCreditOverdraftUpdate implements ModelInterface, ArrayAccess, \JsonSe
             }
         }
         $this->container['overdraft'] = $overdraft;
+
+        return $this;
+    }
+
+    /**
+     * Gets reason
+     *
+     * @return mixed|null
+     */
+    public function getReason()
+    {
+        return $this->container['reason'];
+    }
+
+    /**
+     * Sets reason
+     *
+     * @param mixed|null $reason Why. Required when Wallet staff change it; recorded in the staff activity log.
+     *
+     * @return self
+     */
+    public function setReason($reason)
+    {
+        if (is_null($reason)) {
+            array_push($this->openAPINullablesSetToNull, 'reason');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('reason', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['reason'] = $reason;
 
         return $this;
     }
