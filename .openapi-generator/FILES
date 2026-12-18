@@ -661,9 +661,6 @@ docs/Model/WTStaticVoucherCampaign.md
 docs/Model/WTStaticVoucherCampaignPreviewMessagesByPage.md
 docs/Model/WTStaticVoucherCreateParams.md
 docs/Model/WTStaticVoucherUpdateParams.md
-docs/Model/WTSuperUserActiveEmployee.md
-docs/Model/WTSuperUserFreezeMerchantRequest.md
-docs/Model/WTSuperUserFreezeMerchantResponse.md
 docs/Model/WTSystemApprovePhoneNumber.md
 docs/Model/WTSystemRoleCreate.md
 docs/Model/WTTCPAFilter.md
@@ -1400,9 +1397,6 @@ lib/Model/WTStaticVoucherCampaign.php
 lib/Model/WTStaticVoucherCampaignPreviewMessagesByPage.php
 lib/Model/WTStaticVoucherCreateParams.php
 lib/Model/WTStaticVoucherUpdateParams.php
-lib/Model/WTSuperUserActiveEmployee.php
-lib/Model/WTSuperUserFreezeMerchantRequest.php
-lib/Model/WTSuperUserFreezeMerchantResponse.php
 lib/Model/WTSystemApprovePhoneNumber.php
 lib/Model/WTSystemRoleCreate.php
 lib/Model/WTTCPAFilter.php
@@ -2136,9 +2130,6 @@ test/Model/WTStaticVoucherCampaignTest.php
 test/Model/WTStaticVoucherCreateParamsTest.php
 test/Model/WTStaticVoucherTest.php
 test/Model/WTStaticVoucherUpdateParamsTest.php
-test/Model/WTSuperUserActiveEmployeeTest.php
-test/Model/WTSuperUserFreezeMerchantRequestTest.php
-test/Model/WTSuperUserFreezeMerchantResponseTest.php
 test/Model/WTSystemApprovePhoneNumberTest.php
 test/Model/WTSystemRoleCreateTest.php
 test/Model/WTTCPAFilterTest.php
