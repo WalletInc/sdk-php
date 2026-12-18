@@ -13,7 +13,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.76.1**, built 2026-12-17T23:42:37.301Z
+ * Wallet Inc. API reference.  **Spec version 2.76.1**, built 2026-12-18T01:12:06.906Z
  *
  * The version of the OpenAPI document: 2.76.1
  * Contact: development@wallet.inc
@@ -331,30 +331,6 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['company_name'] === null) {
-            $invalidProperties[] = "'company_name' can't be null";
-        }
-        if ($this->container['address1'] === null) {
-            $invalidProperties[] = "'address1' can't be null";
-        }
-        if ($this->container['address2'] === null) {
-            $invalidProperties[] = "'address2' can't be null";
-        }
-        if ($this->container['city'] === null) {
-            $invalidProperties[] = "'city' can't be null";
-        }
-        if ($this->container['state'] === null) {
-            $invalidProperties[] = "'state' can't be null";
-        }
-        if ($this->container['country'] === null) {
-            $invalidProperties[] = "'country' can't be null";
-        }
-        if ($this->container['phone_number'] === null) {
-            $invalidProperties[] = "'phone_number' can't be null";
-        }
-        if ($this->container['zip'] === null) {
-            $invalidProperties[] = "'zip' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -373,7 +349,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets company_name
      *
-     * @return mixed
+     * @return mixed|null
      */
     public function getCompanyName()
     {
@@ -383,7 +359,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets company_name
      *
-     * @param mixed $company_name company_name
+     * @param mixed|null $company_name company_name
      *
      * @return self
      */
@@ -407,7 +383,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets address1
      *
-     * @return mixed
+     * @return mixed|null
      */
     public function getAddress1()
     {
@@ -417,7 +393,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets address1
      *
-     * @param mixed $address1 address1
+     * @param mixed|null $address1 address1
      *
      * @return self
      */
@@ -441,7 +417,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets address2
      *
-     * @return mixed
+     * @return mixed|null
      */
     public function getAddress2()
     {
@@ -451,7 +427,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets address2
      *
-     * @param mixed $address2 address2
+     * @param mixed|null $address2 address2
      *
      * @return self
      */
@@ -475,7 +451,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets city
      *
-     * @return mixed
+     * @return mixed|null
      */
     public function getCity()
     {
@@ -485,7 +461,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets city
      *
-     * @param mixed $city city
+     * @param mixed|null $city city
      *
      * @return self
      */
@@ -509,7 +485,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets state
      *
-     * @return mixed
+     * @return mixed|null
      */
     public function getState()
     {
@@ -519,7 +495,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets state
      *
-     * @param mixed $state state
+     * @param mixed|null $state state
      *
      * @return self
      */
@@ -543,7 +519,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets country
      *
-     * @return mixed
+     * @return mixed|null
      */
     public function getCountry()
     {
@@ -553,7 +529,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets country
      *
-     * @param mixed $country country
+     * @param mixed|null $country country
      *
      * @return self
      */
@@ -577,7 +553,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets phone_number
      *
-     * @return mixed
+     * @return mixed|null
      */
     public function getPhoneNumber()
     {
@@ -587,7 +563,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets phone_number
      *
-     * @param mixed $phone_number phone_number
+     * @param mixed|null $phone_number phone_number
      *
      * @return self
      */
@@ -611,7 +587,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets zip
      *
-     * @return mixed
+     * @return mixed|null
      */
     public function getZip()
     {
@@ -621,7 +597,7 @@ class WTMerchantUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets zip
      *
-     * @param mixed $zip zip
+     * @param mixed|null $zip zip
      *
      * @return self
      */
