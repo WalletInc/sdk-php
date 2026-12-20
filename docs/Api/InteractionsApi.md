@@ -16,6 +16,7 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 | [**fetchAllStaticVouchersAssociatedWithCustomerWithVoucherID()**](InteractionsApi.md#fetchAllStaticVouchersAssociatedWithCustomerWithVoucherID) | **GET** /wallet/staticVoucher/all | Get a customer&#39;s static vouchers on the basis of a given voucher ID |
 | [**fetchCustomerTicketsWithToken()**](InteractionsApi.md#fetchCustomerTicketsWithToken) | **POST** /wallet/tickets/fetchCustomerTicketsWithToken | Get a customer&#39;s upcoming tickets via phone verification token |
 | [**fetchDynamicVoucherWithVoucherID()**](InteractionsApi.md#fetchDynamicVoucherWithVoucherID) | **GET** /wallet/dynamicVoucher/{voucherID} | Get dynamic voucher |
+| [**fetchGuestAvailableCredit()**](InteractionsApi.md#fetchGuestAvailableCredit) | **POST** /wallet/payments/availableCredit | The guest&#39;s store credit available at checkout (KAN-1575) |
 | [**fetchGuestOrder()**](InteractionsApi.md#fetchGuestOrder) | **GET** /wallet/payments/order/{id} | Fetch a guest order receipt (KAN-802) |
 | [**fetchMemberInformation()**](InteractionsApi.md#fetchMemberInformation) | **GET** /wallet/member | Get member information |
 | [**fetchPrizeGameStates()**](InteractionsApi.md#fetchPrizeGameStates) | **GET** /wallet/prizeGame/states | Check the state of prize games a guest&#39;s device remembers Whether each game is upcoming, running or ended, so the wallet home can drop a card for a game the merchant ended early. Takes up to 10 \&quot;PP\&quot; game ids, comma-separated; anything else is ignored. A game that no longer exists reads as \&quot;ended\&quot;. This is a status check: it records no page view. |
@@ -26,6 +27,7 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 | [**identifyItem()**](InteractionsApi.md#identifyItem) | **GET** /wallet/item/identify/{itemID} | Identify item |
 | [**playPrizeGame()**](InteractionsApi.md#playPrizeGame) | **POST** /wallet/prizeGame/play | Play a prize game Server-authoritative instant-win play (KAN-307): the server decides win/lose and the prize with a crypto-grade RNG, enforces the per-guest play limit and prize inventory, records the audited play with its odds snapshot, and on a win issues the prize into the guest&#39;s My Prizes via the existing Prize (Advertisement Credit) scan path. Requires the OTP-verified phone token; carries NO payment surface of any kind (plays are always free). |
 | [**priceGuestCart()**](InteractionsApi.md#priceGuestCart) | **POST** /wallet/cart/price | Price a guest&#39;s cart |
+| [**releaseGuestCheckout()**](InteractionsApi.md#releaseGuestCheckout) | **POST** /wallet/payments/releaseCheckout | Close an unpaid guest checkout (KAN-1575) |
 | [**requestMerchantURLRedirect()**](InteractionsApi.md#requestMerchantURLRedirect) | **POST** /wallet/merchantURL/{itemID} | Request Merchant URL |
 | [**subscribeEmail()**](InteractionsApi.md#subscribeEmail) | **POST** /wallet/subscribeEmail | Create email subscriber |
 | [**subscribeSms()**](InteractionsApi.md#subscribeSms) | **POST** /wallet/subscribeSms | Create sms subscriber |
@@ -683,6 +685,60 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `fetchGuestAvailableCredit()`
+
+```php
+fetchGuestAvailableCredit($wt_guest_available_credit_request): \OpenAPI\Client\Model\WTGuestAvailableCredit
+```
+
+The guest's store credit available at checkout (KAN-1575)
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new OpenAPI\Client\Api\InteractionsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$wt_guest_available_credit_request = new \OpenAPI\Client\Model\WTGuestAvailableCreditRequest(); // \OpenAPI\Client\Model\WTGuestAvailableCreditRequest
+
+try {
+    $result = $apiInstance->fetchGuestAvailableCredit($wt_guest_available_credit_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InteractionsApi->fetchGuestAvailableCredit: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **wt_guest_available_credit_request** | [**\OpenAPI\Client\Model\WTGuestAvailableCreditRequest**](../Model/WTGuestAvailableCreditRequest.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\WTGuestAvailableCredit**](../Model/WTGuestAvailableCredit.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `fetchGuestOrder()`
 
 ```php
@@ -1227,6 +1283,60 @@ try {
 ### Return type
 
 [**\OpenAPI\Client\Model\WTCartQuote**](../Model/WTCartQuote.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `releaseGuestCheckout()`
+
+```php
+releaseGuestCheckout($wt_guest_release_checkout_request): \OpenAPI\Client\Model\WTGuestReleaseCheckout
+```
+
+Close an unpaid guest checkout (KAN-1575)
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new OpenAPI\Client\Api\InteractionsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$wt_guest_release_checkout_request = new \OpenAPI\Client\Model\WTGuestReleaseCheckoutRequest(); // \OpenAPI\Client\Model\WTGuestReleaseCheckoutRequest
+
+try {
+    $result = $apiInstance->releaseGuestCheckout($wt_guest_release_checkout_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InteractionsApi->releaseGuestCheckout: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **wt_guest_release_checkout_request** | [**\OpenAPI\Client\Model\WTGuestReleaseCheckoutRequest**](../Model/WTGuestReleaseCheckoutRequest.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\WTGuestReleaseCheckout**](../Model/WTGuestReleaseCheckout.md)
 
 ### Authorization
 

@@ -12,7 +12,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-19T05:20:29.373Z
+ * Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-20T15:41:05.134Z
  *
  * The version of the OpenAPI document: 2.76.2
  * Contact: development@wallet.inc
@@ -138,7 +138,7 @@ class OrdersApi
     /**
      * Operation fetchOrder
      *
-     * Fetch one of the authenticated merchant&#39;s orders by id Returns the order with its line items. 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+     * Fetch one of the authenticated merchant&#39;s orders by id Returns the order with its line items and, for a guest checkout, how it was paid (creditAppliedCents, amountChargedCents). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
      *
      * @param  string $order_id order_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fetchOrder'] to see the possible values for this operation
@@ -156,7 +156,7 @@ class OrdersApi
     /**
      * Operation fetchOrderWithHttpInfo
      *
-     * Fetch one of the authenticated merchant&#39;s orders by id Returns the order with its line items. 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+     * Fetch one of the authenticated merchant&#39;s orders by id Returns the order with its line items and, for a guest checkout, how it was paid (creditAppliedCents, amountChargedCents). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
      *
      * @param  string $order_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fetchOrder'] to see the possible values for this operation
@@ -385,7 +385,7 @@ class OrdersApi
     /**
      * Operation fetchOrderAsync
      *
-     * Fetch one of the authenticated merchant&#39;s orders by id Returns the order with its line items. 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+     * Fetch one of the authenticated merchant&#39;s orders by id Returns the order with its line items and, for a guest checkout, how it was paid (creditAppliedCents, amountChargedCents). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
      *
      * @param  string $order_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fetchOrder'] to see the possible values for this operation
@@ -406,7 +406,7 @@ class OrdersApi
     /**
      * Operation fetchOrderAsyncWithHttpInfo
      *
-     * Fetch one of the authenticated merchant&#39;s orders by id Returns the order with its line items. 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+     * Fetch one of the authenticated merchant&#39;s orders by id Returns the order with its line items and, for a guest checkout, how it was paid (creditAppliedCents, amountChargedCents). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
      *
      * @param  string $order_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fetchOrder'] to see the possible values for this operation

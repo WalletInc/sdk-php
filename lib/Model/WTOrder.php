@@ -13,7 +13,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-19T05:20:29.373Z
+ * Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-20T15:41:05.134Z
  *
  * The version of the OpenAPI document: 2.76.2
  * Contact: development@wallet.inc
@@ -79,6 +79,8 @@ class WTOrder implements ModelInterface, ArrayAccess, \JsonSerializable
         'venue_type' => '\OpenAPI\Client\Model\WTMenuVenueType',
         'venue_id' => 'mixed',
         'venue_title' => 'mixed',
+        'credit_applied_cents' => 'mixed',
+        'amount_charged_cents' => 'mixed',
         'line_items' => 'mixed'
     ];
 
@@ -111,6 +113,8 @@ class WTOrder implements ModelInterface, ArrayAccess, \JsonSerializable
         'venue_type' => null,
         'venue_id' => null,
         'venue_title' => null,
+        'credit_applied_cents' => 'int32',
+        'amount_charged_cents' => 'int32',
         'line_items' => null
     ];
 
@@ -141,6 +145,8 @@ class WTOrder implements ModelInterface, ArrayAccess, \JsonSerializable
         'venue_type' => false,
         'venue_id' => true,
         'venue_title' => true,
+        'credit_applied_cents' => true,
+        'amount_charged_cents' => true,
         'line_items' => true
     ];
 
@@ -251,6 +257,8 @@ class WTOrder implements ModelInterface, ArrayAccess, \JsonSerializable
         'venue_type' => 'venueType',
         'venue_id' => 'venueID',
         'venue_title' => 'venueTitle',
+        'credit_applied_cents' => 'creditAppliedCents',
+        'amount_charged_cents' => 'amountChargedCents',
         'line_items' => 'lineItems'
     ];
 
@@ -281,6 +289,8 @@ class WTOrder implements ModelInterface, ArrayAccess, \JsonSerializable
         'venue_type' => 'setVenueType',
         'venue_id' => 'setVenueId',
         'venue_title' => 'setVenueTitle',
+        'credit_applied_cents' => 'setCreditAppliedCents',
+        'amount_charged_cents' => 'setAmountChargedCents',
         'line_items' => 'setLineItems'
     ];
 
@@ -311,6 +321,8 @@ class WTOrder implements ModelInterface, ArrayAccess, \JsonSerializable
         'venue_type' => 'getVenueType',
         'venue_id' => 'getVenueId',
         'venue_title' => 'getVenueTitle',
+        'credit_applied_cents' => 'getCreditAppliedCents',
+        'amount_charged_cents' => 'getAmountChargedCents',
         'line_items' => 'getLineItems'
     ];
 
@@ -392,6 +404,8 @@ class WTOrder implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('venue_type', $data ?? [], null);
         $this->setIfExists('venue_id', $data ?? [], null);
         $this->setIfExists('venue_title', $data ?? [], null);
+        $this->setIfExists('credit_applied_cents', $data ?? [], null);
+        $this->setIfExists('amount_charged_cents', $data ?? [], null);
         $this->setIfExists('line_items', $data ?? [], null);
     }
 
@@ -1167,6 +1181,74 @@ class WTOrder implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['venue_title'] = $venue_title;
+
+        return $this;
+    }
+
+    /**
+     * Gets credit_applied_cents
+     *
+     * @return mixed|null
+     */
+    public function getCreditAppliedCents()
+    {
+        return $this->container['credit_applied_cents'];
+    }
+
+    /**
+     * Sets credit_applied_cents
+     *
+     * @param mixed|null $credit_applied_cents credit_applied_cents
+     *
+     * @return self
+     */
+    public function setCreditAppliedCents($credit_applied_cents)
+    {
+        if (is_null($credit_applied_cents)) {
+            array_push($this->openAPINullablesSetToNull, 'credit_applied_cents');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('credit_applied_cents', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['credit_applied_cents'] = $credit_applied_cents;
+
+        return $this;
+    }
+
+    /**
+     * Gets amount_charged_cents
+     *
+     * @return mixed|null
+     */
+    public function getAmountChargedCents()
+    {
+        return $this->container['amount_charged_cents'];
+    }
+
+    /**
+     * Sets amount_charged_cents
+     *
+     * @param mixed|null $amount_charged_cents amount_charged_cents
+     *
+     * @return self
+     */
+    public function setAmountChargedCents($amount_charged_cents)
+    {
+        if (is_null($amount_charged_cents)) {
+            array_push($this->openAPINullablesSetToNull, 'amount_charged_cents');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('amount_charged_cents', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['amount_charged_cents'] = $amount_charged_cents;
 
         return $this;
     }

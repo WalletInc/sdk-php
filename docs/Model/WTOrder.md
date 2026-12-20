@@ -25,6 +25,8 @@ Name | Type | Description | Notes
 **venue_type** | [**\OpenAPI\Client\Model\WTMenuVenueType**](WTMenuVenueType.md) |  | [optional]
 **venue_id** | **mixed** |  | [optional]
 **venue_title** | **mixed** |  | [optional]
+**credit_applied_cents** | **mixed** |  | [optional]
+**amount_charged_cents** | **mixed** |  | [optional]
 **line_items** | **mixed** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
