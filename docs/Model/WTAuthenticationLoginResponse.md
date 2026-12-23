@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **merchant_currency_abbreviation** | **mixed** |  | [optional]
 **merchant_industry** | **mixed** |  |
 **custom_domain** | **mixed** |  | [optional]
+**merchant_logo_url** | **mixed** |  | [optional]
 **mfa_setup_required** | **mixed** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

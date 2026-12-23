@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **company_logo_url** | **string** |  | [optional]
 **header_background_color** | **string** |  | [optional]
 **header_style** | [**\OpenAPI\Client\Model\WTWalletHeaderStyle**](WTWalletHeaderStyle.md) |  | [optional]
+**menu_style** | [**\OpenAPI\Client\Model\WTWalletMenuStyle**](WTWalletMenuStyle.md) |  | [optional]
+**menu_section_colors** | [**\OpenAPI\Client\Model\WTWalletMenuSectionColors**](WTWalletMenuSectionColors.md) |  | [optional]
 **mobile_app_icon_url** | **string** |  | [optional]
 **android_sha256_fingerprint** | **mixed** |  | [optional]
 **is_call** | **bool** |  | [optional]

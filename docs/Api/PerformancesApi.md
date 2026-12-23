@@ -16,6 +16,7 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 | [**fetchTicketReachStatsAll()**](PerformancesApi.md#fetchTicketReachStatsAll) | **GET** /v2/performances/reach/all | Ticket reach funnel across all of the merchant&#39;s performances Merchant-wide ticket lifecycle funnel (Issued -&gt; Claimed -&gt; Redeemed) with seats and comp/paid splits, for the Dashboard Customer tab and the View Analytics &gt; Customers &gt; Tickets page. Cohort is keyed on issue date: the optional startDate/endDate filter tickets by when they were issued (createdAt), and the later stages count how far those tickets got, regardless of when. |
 | [**fetchTicketReachStatsForPerformance()**](PerformancesApi.md#fetchTicketReachStatsForPerformance) | **GET** /v2/performances/{id}/reach | Ticket reach funnel for a single performance Per-performance ticket lifecycle funnel (Issued -&gt; Claimed -&gt; Redeemed) with seats and comp/paid splits, for the /tickets \&quot;Show Analytics\&quot; slide-open. Optional startDate/endDate key the cohort on issue date (createdAt); omit them for the performance&#39;s all-time funnel. |
 | [**importTickets()**](PerformancesApi.md#importTickets) | **POST** /v2/performances/{id}/tickets/import | Import Performance&#39;s Tickets |
+| [**importTicketsFromFile()**](PerformancesApi.md#importTicketsFromFile) | **POST** /performances/{id}/tickets/import/file | Import an event&#39;s tickets from a file |
 | [**restorePerformance()**](PerformancesApi.md#restorePerformance) | **PATCH** /v2/performances/{id} | Restore Performance |
 | [**saveTicketSettings()**](PerformancesApi.md#saveTicketSettings) | **POST** /v2/performances/{id} | Update performance&#39;s Ticket Settings |
 | [**updatePerformance()**](PerformancesApi.md#updatePerformance) | **PUT** /v2/performances/{id} | Update Performance |
@@ -84,7 +85,7 @@ try {
 ## `countClaimedComps()`
 
 ```php
-countClaimedComps($id): \OpenAPI\Client\Model\CountClaimedComps200Response
+countClaimedComps($id): \OpenAPI\Client\Model\SeatCount
 ```
 
 Count Performance's claimed Tickets
@@ -126,7 +127,7 @@ try {
 
 ### Return type
 
-[**\OpenAPI\Client\Model\CountClaimedComps200Response**](../Model/CountClaimedComps200Response.md)
+[**\OpenAPI\Client\Model\SeatCount**](../Model/SeatCount.md)
 
 ### Authorization
 
@@ -144,7 +145,7 @@ try {
 ## `countRedeemedComps()`
 
 ```php
-countRedeemedComps($id): \OpenAPI\Client\Model\CountClaimedComps200Response
+countRedeemedComps($id): \OpenAPI\Client\Model\SeatCount
 ```
 
 Count Performance's redeemed Tickets
@@ -186,7 +187,7 @@ try {
 
 ### Return type
 
-[**\OpenAPI\Client\Model\CountClaimedComps200Response**](../Model/CountClaimedComps200Response.md)
+[**\OpenAPI\Client\Model\SeatCount**](../Model/SeatCount.md)
 
 ### Authorization
 
@@ -751,6 +752,68 @@ try {
 ### Return type
 
 **string**
+
+### Authorization
+
+[api_token](../../README.md#api_token)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `importTicketsFromFile()`
+
+```php
+importTicketsFromFile($id, $wt_employee_import_records): \OpenAPI\Client\Model\WTTicketImportStarted
+```
+
+Import an event's tickets from a file
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_token
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('access-token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('access-token', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\PerformancesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$wt_employee_import_records = new \OpenAPI\Client\Model\WTEmployeeImportRecords(); // \OpenAPI\Client\Model\WTEmployeeImportRecords
+
+try {
+    $result = $apiInstance->importTicketsFromFile($id, $wt_employee_import_records);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PerformancesApi->importTicketsFromFile: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**|  | |
+| **wt_employee_import_records** | [**\OpenAPI\Client\Model\WTEmployeeImportRecords**](../Model/WTEmployeeImportRecords.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\WTTicketImportStarted**](../Model/WTTicketImportStarted.md)
 
 ### Authorization
 

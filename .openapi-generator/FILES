@@ -114,7 +114,6 @@ docs/Model/ChatCompletionMessageToolCall.md
 docs/Model/ChatCompletionMessageToolCallFunction.md
 docs/Model/ClaimTicketRequest.md
 docs/Model/ContentStatus.md
-docs/Model/CountClaimedComps200Response.md
 docs/Model/CreateFile200Response.md
 docs/Model/CreateRunOnThreadRequest.md
 docs/Model/CreateStaticVoucherCampaign.md
@@ -165,6 +164,7 @@ docs/Model/Gaming.md
 docs/Model/GamingAgeLimit.md
 docs/Model/HelpDeskRequest.md
 docs/Model/ImageGrid.md
+docs/Model/ImportTicketsFromFile409Response.md
 docs/Model/ImportTicketsRequest.md
 docs/Model/ImportedList.md
 docs/Model/ImportedListRecipient.md
@@ -177,7 +177,6 @@ docs/Model/LedgerEntryTransactionType.md
 docs/Model/LinkBook.md
 docs/Model/LinkBookSection.md
 docs/Model/LoginStatus200Response.md
-docs/Model/LoginStatus200ResponseAnyOf.md
 docs/Model/Lounge.md
 docs/Model/MSAnalyticsMemberCountPartitionedByDate.md
 docs/Model/MSAnalyticsMemberPointsRedeemedPartitionedByDate.md
@@ -309,6 +308,7 @@ docs/Model/SSOptInSource.md
 docs/Model/SSOutboundStatuses.md
 docs/Model/SaveMerchantCreditPaymentDesignRequest.md
 docs/Model/SaveTicketSettingsRequest.md
+docs/Model/SeatCount.md
 docs/Model/Service.md
 docs/Model/SetDefaultPaymentMethodRequest.md
 docs/Model/SimpleSMSBroadcast.md
@@ -434,6 +434,8 @@ docs/Model/WTEmployee.md
 docs/Model/WTEmployeeAPIKey.md
 docs/Model/WTEmployeeAPIKeyCreateParams.md
 docs/Model/WTEmployeeAPIKeyUpdateParams.md
+docs/Model/WTEmployeeAlertServiceCreate.md
+docs/Model/WTEmployeeAlertStatus.md
 docs/Model/WTEmployeeCreate.md
 docs/Model/WTEmployeeCreateDocument.md
 docs/Model/WTEmployeeCreateMediaFile.md
@@ -677,6 +679,7 @@ docs/Model/WTTCPAPrivacyRequestForMerchantMerchantID.md
 docs/Model/WTTCPAPrivacyRequestResult.md
 docs/Model/WTTicket.md
 docs/Model/WTTicketCreateParams.md
+docs/Model/WTTicketImportStarted.md
 docs/Model/WTTicketReachStats.md
 docs/Model/WTTicketUpdateParams.md
 docs/Model/WTTierThresholdApplyResult.md
@@ -718,6 +721,8 @@ docs/Model/WTWalletConfigurationSaveWalletRecordSmsOptInSourceID.md
 docs/Model/WTWalletCornerStyle.md
 docs/Model/WTWalletHeaderStyle.md
 docs/Model/WTWalletItemRedemption.md
+docs/Model/WTWalletMenuSectionColors.md
+docs/Model/WTWalletMenuStyle.md
 docs/Model/WTWalletObjectPrefixCounts.md
 docs/Model/WTWalletOrdering.md
 docs/Model/WTWalletPageView.md
@@ -853,7 +858,6 @@ lib/Model/ChatCompletionMessageToolCall.php
 lib/Model/ChatCompletionMessageToolCallFunction.php
 lib/Model/ClaimTicketRequest.php
 lib/Model/ContentStatus.php
-lib/Model/CountClaimedComps200Response.php
 lib/Model/CreateFile200Response.php
 lib/Model/CreateRunOnThreadRequest.php
 lib/Model/CreateStaticVoucherCampaign.php
@@ -904,6 +908,7 @@ lib/Model/Gaming.php
 lib/Model/GamingAgeLimit.php
 lib/Model/HelpDeskRequest.php
 lib/Model/ImageGrid.php
+lib/Model/ImportTicketsFromFile409Response.php
 lib/Model/ImportTicketsRequest.php
 lib/Model/ImportedList.php
 lib/Model/ImportedListRecipient.php
@@ -916,7 +921,6 @@ lib/Model/LedgerEntryTransactionType.php
 lib/Model/LinkBook.php
 lib/Model/LinkBookSection.php
 lib/Model/LoginStatus200Response.php
-lib/Model/LoginStatus200ResponseAnyOf.php
 lib/Model/Lounge.php
 lib/Model/MSAnalyticsMemberCountPartitionedByDate.php
 lib/Model/MSAnalyticsMemberPointsRedeemedPartitionedByDate.php
@@ -1049,6 +1053,7 @@ lib/Model/SSOptInSource.php
 lib/Model/SSOutboundStatuses.php
 lib/Model/SaveMerchantCreditPaymentDesignRequest.php
 lib/Model/SaveTicketSettingsRequest.php
+lib/Model/SeatCount.php
 lib/Model/Service.php
 lib/Model/SetDefaultPaymentMethodRequest.php
 lib/Model/SimpleSMSBroadcast.php
@@ -1174,6 +1179,8 @@ lib/Model/WTEmployee.php
 lib/Model/WTEmployeeAPIKey.php
 lib/Model/WTEmployeeAPIKeyCreateParams.php
 lib/Model/WTEmployeeAPIKeyUpdateParams.php
+lib/Model/WTEmployeeAlertServiceCreate.php
+lib/Model/WTEmployeeAlertStatus.php
 lib/Model/WTEmployeeCreate.php
 lib/Model/WTEmployeeCreateDocument.php
 lib/Model/WTEmployeeCreateMediaFile.php
@@ -1417,6 +1424,7 @@ lib/Model/WTTCPAPrivacyRequestForMerchantMerchantID.php
 lib/Model/WTTCPAPrivacyRequestResult.php
 lib/Model/WTTicket.php
 lib/Model/WTTicketCreateParams.php
+lib/Model/WTTicketImportStarted.php
 lib/Model/WTTicketReachStats.php
 lib/Model/WTTicketUpdateParams.php
 lib/Model/WTTierThresholdApplyResult.php
@@ -1458,6 +1466,8 @@ lib/Model/WTWalletConfigurationSaveWalletRecordSmsOptInSourceID.php
 lib/Model/WTWalletCornerStyle.php
 lib/Model/WTWalletHeaderStyle.php
 lib/Model/WTWalletItemRedemption.php
+lib/Model/WTWalletMenuSectionColors.php
+lib/Model/WTWalletMenuStyle.php
 lib/Model/WTWalletObjectPrefixCounts.php
 lib/Model/WTWalletOrdering.php
 lib/Model/WTWalletPageView.php
@@ -1591,7 +1601,6 @@ test/Model/ChatCompletionMessageToolCallFunctionTest.php
 test/Model/ChatCompletionMessageToolCallTest.php
 test/Model/ClaimTicketRequestTest.php
 test/Model/ContentStatusTest.php
-test/Model/CountClaimedComps200ResponseTest.php
 test/Model/CreateFile200ResponseTest.php
 test/Model/CreateRunOnThreadRequestTest.php
 test/Model/CreateStaticVoucherCampaignTest.php
@@ -1642,6 +1651,7 @@ test/Model/GamingAgeLimitTest.php
 test/Model/GamingTest.php
 test/Model/HelpDeskRequestTest.php
 test/Model/ImageGridTest.php
+test/Model/ImportTicketsFromFile409ResponseTest.php
 test/Model/ImportTicketsRequestTest.php
 test/Model/ImportedListRecipientTest.php
 test/Model/ImportedListTest.php
@@ -1653,7 +1663,6 @@ test/Model/LedgerEntryTest.php
 test/Model/LedgerEntryTransactionTypeTest.php
 test/Model/LinkBookSectionTest.php
 test/Model/LinkBookTest.php
-test/Model/LoginStatus200ResponseAnyOfTest.php
 test/Model/LoginStatus200ResponseTest.php
 test/Model/LoungeTest.php
 test/Model/MSAnalyticsMemberCountPartitionedByDateTest.php
@@ -1786,6 +1795,7 @@ test/Model/SSOptInSourceTest.php
 test/Model/SSOutboundStatusesTest.php
 test/Model/SaveMerchantCreditPaymentDesignRequestTest.php
 test/Model/SaveTicketSettingsRequestTest.php
+test/Model/SeatCountTest.php
 test/Model/ServiceTest.php
 test/Model/SetDefaultPaymentMethodRequestTest.php
 test/Model/SimpleSMSBroadcastTest.php
@@ -1910,6 +1920,8 @@ test/Model/WTEmailSubscriberUpdateParamsTest.php
 test/Model/WTEmployeeAPIKeyCreateParamsTest.php
 test/Model/WTEmployeeAPIKeyTest.php
 test/Model/WTEmployeeAPIKeyUpdateParamsTest.php
+test/Model/WTEmployeeAlertServiceCreateTest.php
+test/Model/WTEmployeeAlertStatusTest.php
 test/Model/WTEmployeeCreateDocumentTest.php
 test/Model/WTEmployeeCreateMediaFileTest.php
 test/Model/WTEmployeeCreateTest.php
@@ -2153,6 +2165,7 @@ test/Model/WTTCPAPrivacyRequestForMerchantTest.php
 test/Model/WTTCPAPrivacyRequestResultTest.php
 test/Model/WTTCPAPrivacyRequestTest.php
 test/Model/WTTicketCreateParamsTest.php
+test/Model/WTTicketImportStartedTest.php
 test/Model/WTTicketReachStatsTest.php
 test/Model/WTTicketTest.php
 test/Model/WTTicketUpdateParamsTest.php
@@ -2195,6 +2208,8 @@ test/Model/WTWalletConfigurationSaveWalletRecordTest.php
 test/Model/WTWalletCornerStyleTest.php
 test/Model/WTWalletHeaderStyleTest.php
 test/Model/WTWalletItemRedemptionTest.php
+test/Model/WTWalletMenuSectionColorsTest.php
+test/Model/WTWalletMenuStyleTest.php
 test/Model/WTWalletObjectPrefixCountsTest.php
 test/Model/WTWalletOrderingTest.php
 test/Model/WTWalletPageViewCountTest.php
