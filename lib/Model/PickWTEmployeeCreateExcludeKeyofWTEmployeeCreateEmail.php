@@ -13,7 +13,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-24T19:37:13.239Z
+ * Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-26T07:05:53.502Z
  *
  * The version of the OpenAPI document: 2.77.1
  * Contact: development@wallet.inc
@@ -62,8 +62,8 @@ class PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmail implements ModelInte
         'employee_id' => 'string',
         'first_name' => 'string',
         'last_name' => 'string',
-        'job_title' => 'string',
         'phone_number' => 'string',
+        'job_title' => 'string',
         'is_public_representative' => 'bool',
         'wallet_sequence_number' => 'int',
         'department' => 'string',
@@ -88,8 +88,8 @@ class PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmail implements ModelInte
         'employee_id' => null,
         'first_name' => null,
         'last_name' => null,
-        'job_title' => null,
         'phone_number' => null,
+        'job_title' => null,
         'is_public_representative' => null,
         'wallet_sequence_number' => 'int32',
         'department' => null,
@@ -112,8 +112,8 @@ class PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmail implements ModelInte
         'employee_id' => false,
         'first_name' => false,
         'last_name' => false,
-        'job_title' => false,
         'phone_number' => false,
+        'job_title' => false,
         'is_public_representative' => false,
         'wallet_sequence_number' => false,
         'department' => false,
@@ -216,8 +216,8 @@ class PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmail implements ModelInte
         'employee_id' => 'employeeID',
         'first_name' => 'firstName',
         'last_name' => 'lastName',
-        'job_title' => 'jobTitle',
         'phone_number' => 'phoneNumber',
+        'job_title' => 'jobTitle',
         'is_public_representative' => 'isPublicRepresentative',
         'wallet_sequence_number' => 'walletSequenceNumber',
         'department' => 'department',
@@ -240,8 +240,8 @@ class PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmail implements ModelInte
         'employee_id' => 'setEmployeeId',
         'first_name' => 'setFirstName',
         'last_name' => 'setLastName',
-        'job_title' => 'setJobTitle',
         'phone_number' => 'setPhoneNumber',
+        'job_title' => 'setJobTitle',
         'is_public_representative' => 'setIsPublicRepresentative',
         'wallet_sequence_number' => 'setWalletSequenceNumber',
         'department' => 'setDepartment',
@@ -264,8 +264,8 @@ class PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmail implements ModelInte
         'employee_id' => 'getEmployeeId',
         'first_name' => 'getFirstName',
         'last_name' => 'getLastName',
-        'job_title' => 'getJobTitle',
         'phone_number' => 'getPhoneNumber',
+        'job_title' => 'getJobTitle',
         'is_public_representative' => 'getIsPublicRepresentative',
         'wallet_sequence_number' => 'getWalletSequenceNumber',
         'department' => 'getDepartment',
@@ -339,8 +339,8 @@ class PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmail implements ModelInte
         $this->setIfExists('employee_id', $data ?? [], null);
         $this->setIfExists('first_name', $data ?? [], null);
         $this->setIfExists('last_name', $data ?? [], null);
-        $this->setIfExists('job_title', $data ?? [], null);
         $this->setIfExists('phone_number', $data ?? [], null);
+        $this->setIfExists('job_title', $data ?? [], null);
         $this->setIfExists('is_public_representative', $data ?? [], null);
         $this->setIfExists('wallet_sequence_number', $data ?? [], null);
         $this->setIfExists('department', $data ?? [], null);
@@ -402,6 +402,9 @@ class PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmail implements ModelInte
             $invalidProperties[] = "invalid value for 'last_name', the character length must be bigger than or equal to 1.";
         }
 
+        if ($this->container['phone_number'] === null) {
+            $invalidProperties[] = "'phone_number' can't be null";
+        }
         if ($this->container['job_title'] === null) {
             $invalidProperties[] = "'job_title' can't be null";
         }
@@ -409,9 +412,6 @@ class PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmail implements ModelInte
             $invalidProperties[] = "invalid value for 'job_title', the character length must be bigger than or equal to 0.";
         }
 
-        if ($this->container['phone_number'] === null) {
-            $invalidProperties[] = "'phone_number' can't be null";
-        }
         if ($this->container['is_public_representative'] === null) {
             $invalidProperties[] = "'is_public_representative' can't be null";
         }
@@ -537,6 +537,33 @@ class PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmail implements ModelInte
     }
 
     /**
+     * Gets phone_number
+     *
+     * @return string
+     */
+    public function getPhoneNumber()
+    {
+        return $this->container['phone_number'];
+    }
+
+    /**
+     * Sets phone_number
+     *
+     * @param string $phone_number phone_number
+     *
+     * @return self
+     */
+    public function setPhoneNumber($phone_number)
+    {
+        if (is_null($phone_number)) {
+            throw new \InvalidArgumentException('non-nullable phone_number cannot be null');
+        }
+        $this->container['phone_number'] = $phone_number;
+
+        return $this;
+    }
+
+    /**
      * Gets job_title
      *
      * @return string
@@ -564,33 +591,6 @@ class PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmail implements ModelInte
         }
 
         $this->container['job_title'] = $job_title;
-
-        return $this;
-    }
-
-    /**
-     * Gets phone_number
-     *
-     * @return string
-     */
-    public function getPhoneNumber()
-    {
-        return $this->container['phone_number'];
-    }
-
-    /**
-     * Sets phone_number
-     *
-     * @param string $phone_number phone_number
-     *
-     * @return self
-     */
-    public function setPhoneNumber($phone_number)
-    {
-        if (is_null($phone_number)) {
-            throw new \InvalidArgumentException('non-nullable phone_number cannot be null');
-        }
-        $this->container['phone_number'] = $phone_number;
 
         return $this;
     }

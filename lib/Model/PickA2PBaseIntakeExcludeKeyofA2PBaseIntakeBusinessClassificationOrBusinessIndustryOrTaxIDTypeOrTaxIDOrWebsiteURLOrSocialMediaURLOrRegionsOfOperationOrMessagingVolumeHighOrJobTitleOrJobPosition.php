@@ -13,7 +13,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-24T19:37:13.239Z
+ * Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-26T07:05:53.502Z
  *
  * The version of the OpenAPI document: 2.77.1
  * Contact: development@wallet.inc
@@ -62,6 +62,7 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         'first_name' => 'string',
         'last_name' => 'string',
         'email' => 'string',
+        'phone_number' => 'string',
         'billing_consent' => '\OpenAPI\Client\Model\A2PBillingConsent',
         'business_name' => 'string',
         'business_type' => '\OpenAPI\Client\Model\BusinessType',
@@ -71,7 +72,6 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         'state' => 'string',
         'postal_code' => 'string',
         'country' => 'string',
-        'phone_number' => 'string',
         'privacy_policy_url' => 'string',
         'is_twilio_terms_read' => 'bool',
         'is_wallet_sms_terms_read' => 'bool',
@@ -95,6 +95,7 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         'first_name' => null,
         'last_name' => null,
         'email' => null,
+        'phone_number' => null,
         'billing_consent' => null,
         'business_name' => null,
         'business_type' => null,
@@ -104,7 +105,6 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         'state' => null,
         'postal_code' => null,
         'country' => null,
-        'phone_number' => null,
         'privacy_policy_url' => null,
         'is_twilio_terms_read' => null,
         'is_wallet_sms_terms_read' => null,
@@ -126,6 +126,7 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         'first_name' => false,
         'last_name' => false,
         'email' => false,
+        'phone_number' => false,
         'billing_consent' => false,
         'business_name' => false,
         'business_type' => false,
@@ -135,7 +136,6 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         'state' => false,
         'postal_code' => false,
         'country' => false,
-        'phone_number' => false,
         'privacy_policy_url' => false,
         'is_twilio_terms_read' => false,
         'is_wallet_sms_terms_read' => false,
@@ -237,6 +237,7 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         'first_name' => 'firstName',
         'last_name' => 'lastName',
         'email' => 'email',
+        'phone_number' => 'phoneNumber',
         'billing_consent' => 'billingConsent',
         'business_name' => 'businessName',
         'business_type' => 'businessType',
@@ -246,7 +247,6 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         'state' => 'state',
         'postal_code' => 'postalCode',
         'country' => 'country',
-        'phone_number' => 'phoneNumber',
         'privacy_policy_url' => 'privacyPolicyUrl',
         'is_twilio_terms_read' => 'isTwilioTermsRead',
         'is_wallet_sms_terms_read' => 'isWalletSmsTermsRead',
@@ -268,6 +268,7 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         'first_name' => 'setFirstName',
         'last_name' => 'setLastName',
         'email' => 'setEmail',
+        'phone_number' => 'setPhoneNumber',
         'billing_consent' => 'setBillingConsent',
         'business_name' => 'setBusinessName',
         'business_type' => 'setBusinessType',
@@ -277,7 +278,6 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         'state' => 'setState',
         'postal_code' => 'setPostalCode',
         'country' => 'setCountry',
-        'phone_number' => 'setPhoneNumber',
         'privacy_policy_url' => 'setPrivacyPolicyUrl',
         'is_twilio_terms_read' => 'setIsTwilioTermsRead',
         'is_wallet_sms_terms_read' => 'setIsWalletSmsTermsRead',
@@ -299,6 +299,7 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         'first_name' => 'getFirstName',
         'last_name' => 'getLastName',
         'email' => 'getEmail',
+        'phone_number' => 'getPhoneNumber',
         'billing_consent' => 'getBillingConsent',
         'business_name' => 'getBusinessName',
         'business_type' => 'getBusinessType',
@@ -308,7 +309,6 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         'state' => 'getState',
         'postal_code' => 'getPostalCode',
         'country' => 'getCountry',
-        'phone_number' => 'getPhoneNumber',
         'privacy_policy_url' => 'getPrivacyPolicyUrl',
         'is_twilio_terms_read' => 'getIsTwilioTermsRead',
         'is_wallet_sms_terms_read' => 'getIsWalletSmsTermsRead',
@@ -381,6 +381,7 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         $this->setIfExists('first_name', $data ?? [], null);
         $this->setIfExists('last_name', $data ?? [], null);
         $this->setIfExists('email', $data ?? [], null);
+        $this->setIfExists('phone_number', $data ?? [], null);
         $this->setIfExists('billing_consent', $data ?? [], null);
         $this->setIfExists('business_name', $data ?? [], null);
         $this->setIfExists('business_type', $data ?? [], null);
@@ -390,7 +391,6 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('postal_code', $data ?? [], null);
         $this->setIfExists('country', $data ?? [], null);
-        $this->setIfExists('phone_number', $data ?? [], null);
         $this->setIfExists('privacy_policy_url', $data ?? [], null);
         $this->setIfExists('is_twilio_terms_read', $data ?? [], null);
         $this->setIfExists('is_wallet_sms_terms_read', $data ?? [], null);
@@ -451,6 +451,13 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
             $invalidProperties[] = "invalid value for 'email', the character length must be bigger than or equal to 6.";
         }
 
+        if ($this->container['phone_number'] === null) {
+            $invalidProperties[] = "'phone_number' can't be null";
+        }
+        if ((mb_strlen($this->container['phone_number']) < 7)) {
+            $invalidProperties[] = "invalid value for 'phone_number', the character length must be bigger than or equal to 7.";
+        }
+
         if ($this->container['business_name'] === null) {
             $invalidProperties[] = "'business_name' can't be null";
         }
@@ -498,13 +505,6 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         }
         if ((mb_strlen($this->container['country']) < 2)) {
             $invalidProperties[] = "invalid value for 'country', the character length must be bigger than or equal to 2.";
-        }
-
-        if ($this->container['phone_number'] === null) {
-            $invalidProperties[] = "'phone_number' can't be null";
-        }
-        if ((mb_strlen($this->container['phone_number']) < 7)) {
-            $invalidProperties[] = "invalid value for 'phone_number', the character length must be bigger than or equal to 7.";
         }
 
         if ($this->container['is_twilio_terms_read'] === null) {
@@ -641,6 +641,38 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         }
 
         $this->container['email'] = $email;
+
+        return $this;
+    }
+
+    /**
+     * Gets phone_number
+     *
+     * @return string
+     */
+    public function getPhoneNumber()
+    {
+        return $this->container['phone_number'];
+    }
+
+    /**
+     * Sets phone_number
+     *
+     * @param string $phone_number phone_number
+     *
+     * @return self
+     */
+    public function setPhoneNumber($phone_number)
+    {
+        if (is_null($phone_number)) {
+            throw new \InvalidArgumentException('non-nullable phone_number cannot be null');
+        }
+
+        if ((mb_strlen($phone_number) < 7)) {
+            throw new \InvalidArgumentException('invalid length for $phone_number when calling PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusinessIndustryOrTaxIDTypeOrTaxIDOrWebsiteURLOrSocialMediaURLOrRegionsOfOperationOrMessagingVolumeHighOrJobTitleOrJobPosition., must be bigger than or equal to 7.');
+        }
+
+        $this->container['phone_number'] = $phone_number;
 
         return $this;
     }
@@ -919,38 +951,6 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
         }
 
         $this->container['country'] = $country;
-
-        return $this;
-    }
-
-    /**
-     * Gets phone_number
-     *
-     * @return string
-     */
-    public function getPhoneNumber()
-    {
-        return $this->container['phone_number'];
-    }
-
-    /**
-     * Sets phone_number
-     *
-     * @param string $phone_number phone_number
-     *
-     * @return self
-     */
-    public function setPhoneNumber($phone_number)
-    {
-        if (is_null($phone_number)) {
-            throw new \InvalidArgumentException('non-nullable phone_number cannot be null');
-        }
-
-        if ((mb_strlen($phone_number) < 7)) {
-            throw new \InvalidArgumentException('invalid length for $phone_number when calling PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusinessIndustryOrTaxIDTypeOrTaxIDOrWebsiteURLOrSocialMediaURLOrRegionsOfOperationOrMessagingVolumeHighOrJobTitleOrJobPosition., must be bigger than or equal to 7.');
-        }
-
-        $this->container['phone_number'] = $phone_number;
 
         return $this;
     }

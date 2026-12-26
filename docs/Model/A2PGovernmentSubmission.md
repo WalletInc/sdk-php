@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **first_name** | **mixed** |  |
 **last_name** | **mixed** |  |
 **email** | **mixed** |  |
+**phone_number** | **mixed** |  |
 **business_classification** | [**\OpenAPI\Client\Model\BusinessClassificationGovernment**](BusinessClassificationGovernment.md) |  |
 **business_industry** | [**\OpenAPI\Client\Model\BusinessIndustryGOVERNMENT**](BusinessIndustryGOVERNMENT.md) |  |
 **tax_id_type** | [**\OpenAPI\Client\Model\BusinessRegistrationIdentifier**](BusinessRegistrationIdentifier.md) |  |
@@ -26,7 +27,6 @@ Name | Type | Description | Notes
 **state** | **mixed** |  |
 **postal_code** | **mixed** |  |
 **country** | **mixed** |  |
-**phone_number** | **mixed** |  |
 **privacy_policy_url** | **mixed** |  | [optional]
 **is_twilio_terms_read** | **mixed** |  |
 **is_wallet_sms_terms_read** | **mixed** |  |

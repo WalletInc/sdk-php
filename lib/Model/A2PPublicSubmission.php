@@ -13,7 +13,7 @@
 /**
  * wallet-api
  *
- * Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-24T19:37:13.239Z
+ * Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-26T07:05:53.502Z
  *
  * The version of the OpenAPI document: 2.77.1
  * Contact: development@wallet.inc
@@ -61,6 +61,7 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         'first_name' => 'mixed',
         'last_name' => 'mixed',
         'email' => 'mixed',
+        'phone_number' => 'mixed',
         'business_classification' => '\OpenAPI\Client\Model\BusinessClassificationPublic',
         'business_industry' => '\OpenAPI\Client\Model\BusinessIndustry',
         'tax_id_type' => '\OpenAPI\Client\Model\BusinessRegistrationIdentifier',
@@ -80,7 +81,6 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         'state' => 'mixed',
         'postal_code' => 'mixed',
         'country' => 'mixed',
-        'phone_number' => 'mixed',
         'privacy_policy_url' => 'mixed',
         'is_twilio_terms_read' => 'mixed',
         'is_wallet_sms_terms_read' => 'mixed',
@@ -107,6 +107,7 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         'first_name' => null,
         'last_name' => null,
         'email' => null,
+        'phone_number' => null,
         'business_classification' => null,
         'business_industry' => null,
         'tax_id_type' => null,
@@ -126,7 +127,6 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         'state' => null,
         'postal_code' => null,
         'country' => null,
-        'phone_number' => null,
         'privacy_policy_url' => null,
         'is_twilio_terms_read' => null,
         'is_wallet_sms_terms_read' => null,
@@ -151,6 +151,7 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         'first_name' => true,
         'last_name' => true,
         'email' => true,
+        'phone_number' => true,
         'business_classification' => false,
         'business_industry' => false,
         'tax_id_type' => false,
@@ -170,7 +171,6 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         'state' => true,
         'postal_code' => true,
         'country' => true,
-        'phone_number' => true,
         'privacy_policy_url' => true,
         'is_twilio_terms_read' => true,
         'is_wallet_sms_terms_read' => true,
@@ -275,6 +275,7 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         'first_name' => 'firstName',
         'last_name' => 'lastName',
         'email' => 'email',
+        'phone_number' => 'phoneNumber',
         'business_classification' => 'businessClassification',
         'business_industry' => 'businessIndustry',
         'tax_id_type' => 'taxIDType',
@@ -294,7 +295,6 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         'state' => 'state',
         'postal_code' => 'postalCode',
         'country' => 'country',
-        'phone_number' => 'phoneNumber',
         'privacy_policy_url' => 'privacyPolicyUrl',
         'is_twilio_terms_read' => 'isTwilioTermsRead',
         'is_wallet_sms_terms_read' => 'isWalletSmsTermsRead',
@@ -319,6 +319,7 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         'first_name' => 'setFirstName',
         'last_name' => 'setLastName',
         'email' => 'setEmail',
+        'phone_number' => 'setPhoneNumber',
         'business_classification' => 'setBusinessClassification',
         'business_industry' => 'setBusinessIndustry',
         'tax_id_type' => 'setTaxIdType',
@@ -338,7 +339,6 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         'state' => 'setState',
         'postal_code' => 'setPostalCode',
         'country' => 'setCountry',
-        'phone_number' => 'setPhoneNumber',
         'privacy_policy_url' => 'setPrivacyPolicyUrl',
         'is_twilio_terms_read' => 'setIsTwilioTermsRead',
         'is_wallet_sms_terms_read' => 'setIsWalletSmsTermsRead',
@@ -363,6 +363,7 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         'first_name' => 'getFirstName',
         'last_name' => 'getLastName',
         'email' => 'getEmail',
+        'phone_number' => 'getPhoneNumber',
         'business_classification' => 'getBusinessClassification',
         'business_industry' => 'getBusinessIndustry',
         'tax_id_type' => 'getTaxIdType',
@@ -382,7 +383,6 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         'state' => 'getState',
         'postal_code' => 'getPostalCode',
         'country' => 'getCountry',
-        'phone_number' => 'getPhoneNumber',
         'privacy_policy_url' => 'getPrivacyPolicyUrl',
         'is_twilio_terms_read' => 'getIsTwilioTermsRead',
         'is_wallet_sms_terms_read' => 'getIsWalletSmsTermsRead',
@@ -458,6 +458,7 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('first_name', $data ?? [], null);
         $this->setIfExists('last_name', $data ?? [], null);
         $this->setIfExists('email', $data ?? [], null);
+        $this->setIfExists('phone_number', $data ?? [], null);
         $this->setIfExists('business_classification', $data ?? [], null);
         $this->setIfExists('business_industry', $data ?? [], null);
         $this->setIfExists('tax_id_type', $data ?? [], null);
@@ -477,7 +478,6 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('postal_code', $data ?? [], null);
         $this->setIfExists('country', $data ?? [], null);
-        $this->setIfExists('phone_number', $data ?? [], null);
         $this->setIfExists('privacy_policy_url', $data ?? [], null);
         $this->setIfExists('is_twilio_terms_read', $data ?? [], null);
         $this->setIfExists('is_wallet_sms_terms_read', $data ?? [], null);
@@ -539,6 +539,13 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         }
         if ((mb_strlen($this->container['email']) < 6)) {
             $invalidProperties[] = "invalid value for 'email', the character length must be bigger than or equal to 6.";
+        }
+
+        if ($this->container['phone_number'] === null) {
+            $invalidProperties[] = "'phone_number' can't be null";
+        }
+        if ((mb_strlen($this->container['phone_number']) < 7)) {
+            $invalidProperties[] = "invalid value for 'phone_number', the character length must be bigger than or equal to 7.";
         }
 
         if ($this->container['business_classification'] === null) {
@@ -638,13 +645,6 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         }
         if ((mb_strlen($this->container['country']) < 2)) {
             $invalidProperties[] = "invalid value for 'country', the character length must be bigger than or equal to 2.";
-        }
-
-        if ($this->container['phone_number'] === null) {
-            $invalidProperties[] = "'phone_number' can't be null";
-        }
-        if ((mb_strlen($this->container['phone_number']) < 7)) {
-            $invalidProperties[] = "invalid value for 'phone_number', the character length must be bigger than or equal to 7.";
         }
 
         if ($this->container['is_twilio_terms_read'] === null) {
@@ -811,6 +811,45 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         }
 
         $this->container['email'] = $email;
+
+        return $this;
+    }
+
+    /**
+     * Gets phone_number
+     *
+     * @return mixed
+     */
+    public function getPhoneNumber()
+    {
+        return $this->container['phone_number'];
+    }
+
+    /**
+     * Sets phone_number
+     *
+     * @param mixed $phone_number phone_number
+     *
+     * @return self
+     */
+    public function setPhoneNumber($phone_number)
+    {
+        if (is_null($phone_number)) {
+            array_push($this->openAPINullablesSetToNull, 'phone_number');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('phone_number', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($phone_number) && (mb_strlen($phone_number) < 7)) {
+            throw new \InvalidArgumentException('invalid length for $phone_number when calling A2PPublicSubmission., must be bigger than or equal to 7.');
+        }
+
+        $this->container['phone_number'] = $phone_number;
 
         return $this;
     }
@@ -1475,45 +1514,6 @@ class A2PPublicSubmission implements ModelInterface, ArrayAccess, \JsonSerializa
         }
 
         $this->container['country'] = $country;
-
-        return $this;
-    }
-
-    /**
-     * Gets phone_number
-     *
-     * @return mixed
-     */
-    public function getPhoneNumber()
-    {
-        return $this->container['phone_number'];
-    }
-
-    /**
-     * Sets phone_number
-     *
-     * @param mixed $phone_number phone_number
-     *
-     * @return self
-     */
-    public function setPhoneNumber($phone_number)
-    {
-        if (is_null($phone_number)) {
-            array_push($this->openAPINullablesSetToNull, 'phone_number');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('phone_number', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-
-        if (!is_null($phone_number) && (mb_strlen($phone_number) < 7)) {
-            throw new \InvalidArgumentException('invalid length for $phone_number when calling A2PPublicSubmission., must be bigger than or equal to 7.');
-        }
-
-        $this->container['phone_number'] = $phone_number;
 
         return $this;
     }

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **first_name** | **mixed** |  |
 **last_name** | **mixed** |  |
 **email** | **mixed** |  |
+**phone_number** | **mixed** |  |
 **billing_consent** | [**\OpenAPI\Client\Model\A2PBillingConsent**](A2PBillingConsent.md) |  | [optional]
 **business_name** | **mixed** |  |
 **business_type** | [**\OpenAPI\Client\Model\BusinessTypeSoleProprietorship**](BusinessTypeSoleProprietorship.md) |  |
@@ -16,7 +17,6 @@ Name | Type | Description | Notes
 **state** | **mixed** |  |
 **postal_code** | **mixed** |  |
 **country** | **mixed** |  |
-**phone_number** | **mixed** |  |
 **privacy_policy_url** | **mixed** |  | [optional]
 **is_twilio_terms_read** | **mixed** |  |
 **is_wallet_sms_terms_read** | **mixed** |  |

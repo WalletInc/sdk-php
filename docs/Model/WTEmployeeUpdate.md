@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **employee_id** | **mixed** |  |
 **first_name** | **mixed** |  |
 **last_name** | **mixed** |  |
-**job_title** | **mixed** |  |
 **phone_number** | **mixed** |  |
+**job_title** | **mixed** |  |
 **is_public_representative** | **mixed** |  |
 **wallet_sequence_number** | **mixed** |  |
 **department** | **mixed** |  |

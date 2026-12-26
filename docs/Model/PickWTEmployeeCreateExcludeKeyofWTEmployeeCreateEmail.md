@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **employee_id** | **string** |  |
 **first_name** | **string** |  |
 **last_name** | **string** |  |
-**job_title** | **string** |  |
 **phone_number** | **string** |  |
+**job_title** | **string** |  |
 **is_public_representative** | **bool** |  |
 **wallet_sequence_number** | **int** |  |
 **department** | **string** |  |

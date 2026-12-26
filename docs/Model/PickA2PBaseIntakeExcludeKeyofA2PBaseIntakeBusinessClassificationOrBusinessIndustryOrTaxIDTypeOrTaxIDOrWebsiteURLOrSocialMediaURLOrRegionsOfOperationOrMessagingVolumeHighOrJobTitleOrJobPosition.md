@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **first_name** | **string** |  |
 **last_name** | **string** |  |
 **email** | **string** |  |
+**phone_number** | **string** |  |
 **billing_consent** | [**\OpenAPI\Client\Model\A2PBillingConsent**](A2PBillingConsent.md) |  | [optional]
 **business_name** | **string** |  |
 **business_type** | [**\OpenAPI\Client\Model\BusinessType**](BusinessType.md) |  |
@@ -16,7 +17,6 @@ Name | Type | Description | Notes
 **state** | **string** |  |
 **postal_code** | **string** |  |
 **country** | **string** |  |
-**phone_number** | **string** |  |
 **privacy_policy_url** | **string** |  | [optional]
 **is_twilio_terms_read** | **bool** |  |
 **is_wallet_sms_terms_read** | **bool** |  |
