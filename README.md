@@ -5,7 +5,7 @@
 [![Latest version](https://img.shields.io/packagist/v/wallet/wallet.svg?color=2d7ff9)](https://packagist.org/packages/wallet/wallet)
 [![Downloads](https://img.shields.io/packagist/dt/wallet/wallet.svg?color=2d7ff9)](https://packagist.org/packages/wallet/wallet)
 
-The official server-side PHP SDK for the [Wallet Inc](https://wallet.inc) CRM & Digital Payments platform. Create and manage membership tiers, club members, vouchers, promotions, store credit, payment designs, SMS/MMS, and more.
+The official server-side PHP SDK for the [Wallet API](https://wallet.dev). Give your customers a branded mobile wallet, and manage memberships, vouchers, promo codes, store credit, payment designs and more from your own systems.
 
 > **Access note:** this module is currently restricted to Wallet Inc customers. Need access or a hand getting started? Join us on [Discord](https://discord.gg/xzwhcNCjcQ).
 
@@ -13,7 +13,7 @@ The official server-side PHP SDK for the [Wallet Inc](https://wallet.inc) CRM & 
 
 - Website: https://wallet.inc
 - Developer docs: https://wallet.dev
-- API status: https://uptime.wallet.inc
+- API status: https://status.wallet.inc
 - All SDKs: https://github.com/walletinc
 
 ## Requirements
