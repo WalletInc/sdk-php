@@ -32,7 +32,7 @@ Name | Type | Description | Notes
 **failed_login_attempts** | **mixed** |  | [optional]
 **last_login_date** | **mixed** |  | [optional]
 **cfuvid** | **mixed** |  | [optional]
-**schedule** | **object** | Construct a type with a set of properties K of type T | [optional]
+**schedule** | **array<string,mixed>** |  | [optional]
 **is_email_notification_disabled** | **mixed** |  | [optional]
 **chrome_theme** | [**\OpenAPI\Client\Model\EmployeeChromeTheme**](EmployeeChromeTheme.md) |  | [optional]
 **is_page_tips_disabled** | **mixed** |  | [optional]

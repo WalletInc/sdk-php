@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **updated_at** | **mixed** |  |
 **is_active** | **mixed** |  |
 **opted_status** | **mixed** |  | [optional]
+**is_pending_reconfirmation** | **mixed** |  | [optional]
 **source** | [**\OpenAPI\Client\Model\SSOptInSource**](SSOptInSource.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

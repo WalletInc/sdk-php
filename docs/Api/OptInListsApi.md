@@ -27,7 +27,7 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 ## `countOptInListSubscribers()`
 
 ```php
-countOptInListSubscribers($list_id, $is_subscribed, $is_pending_age21_verification, $is_archive_included, $start_date, $end_date): \OpenAPI\Client\Model\WTCountResult
+countOptInListSubscribers($list_id, $is_subscribed, $is_pending_age21_verification, $is_archive_included, $start_date, $end_date, $is_pending_reconfirmation): \OpenAPI\Client\Model\WTCountResult
 ```
 
 Count opt in list subscribers
@@ -57,9 +57,10 @@ $is_pending_age21_verification = True; // bool
 $is_archive_included = True; // bool
 $start_date = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime
 $end_date = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime
+$is_pending_reconfirmation = True; // bool
 
 try {
-    $result = $apiInstance->countOptInListSubscribers($list_id, $is_subscribed, $is_pending_age21_verification, $is_archive_included, $start_date, $end_date);
+    $result = $apiInstance->countOptInListSubscribers($list_id, $is_subscribed, $is_pending_age21_verification, $is_archive_included, $start_date, $end_date, $is_pending_reconfirmation);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OptInListsApi->countOptInListSubscribers: ', $e->getMessage(), PHP_EOL;
@@ -76,6 +77,7 @@ try {
 | **is_archive_included** | **bool**|  | [optional] |
 | **start_date** | **\DateTime**|  | [optional] |
 | **end_date** | **\DateTime**|  | [optional] |
+| **is_pending_reconfirmation** | **bool**|  | [optional] |
 
 ### Return type
 
@@ -584,7 +586,7 @@ This endpoint does not need any parameter.
 ## `fetchOptInListSubscribers()`
 
 ```php
-fetchOptInListSubscribers($list_id, $is_subscribed, $is_pending_age21_verification, $is_archive_included): \OpenAPI\Client\Model\OptInListSubscriber[]
+fetchOptInListSubscribers($list_id, $is_subscribed, $is_pending_age21_verification, $is_archive_included, $is_pending_reconfirmation): \OpenAPI\Client\Model\OptInListSubscriber[]
 ```
 
 Get opt in list subscribers
@@ -612,9 +614,10 @@ $list_id = 'list_id_example'; // string
 $is_subscribed = True; // bool
 $is_pending_age21_verification = True; // bool
 $is_archive_included = True; // bool
+$is_pending_reconfirmation = True; // bool
 
 try {
-    $result = $apiInstance->fetchOptInListSubscribers($list_id, $is_subscribed, $is_pending_age21_verification, $is_archive_included);
+    $result = $apiInstance->fetchOptInListSubscribers($list_id, $is_subscribed, $is_pending_age21_verification, $is_archive_included, $is_pending_reconfirmation);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OptInListsApi->fetchOptInListSubscribers: ', $e->getMessage(), PHP_EOL;
@@ -629,6 +632,7 @@ try {
 | **is_subscribed** | **bool**|  | [optional] |
 | **is_pending_age21_verification** | **bool**|  | [optional] |
 | **is_archive_included** | **bool**|  | [optional] |
+| **is_pending_reconfirmation** | **bool**|  | [optional] |
 
 ### Return type
 
@@ -650,7 +654,7 @@ try {
 ## `fetchOptInListSubscribersByPage()`
 
 ```php
-fetchOptInListSubscribersByPage($list_id, $page_size, $page_num, $is_subscribed, $is_pending_age21_verification, $is_archive_included): \OpenAPI\Client\Model\FetchOptInListSubscribersByPage200Response
+fetchOptInListSubscribersByPage($list_id, $page_size, $page_num, $is_subscribed, $is_pending_age21_verification, $is_archive_included, $is_pending_reconfirmation): \OpenAPI\Client\Model\FetchOptInListSubscribersByPage200Response
 ```
 
 Get opt in list subscribers by page
@@ -680,9 +684,10 @@ $page_num = 3.4; // float
 $is_subscribed = True; // bool
 $is_pending_age21_verification = True; // bool
 $is_archive_included = True; // bool
+$is_pending_reconfirmation = True; // bool
 
 try {
-    $result = $apiInstance->fetchOptInListSubscribersByPage($list_id, $page_size, $page_num, $is_subscribed, $is_pending_age21_verification, $is_archive_included);
+    $result = $apiInstance->fetchOptInListSubscribersByPage($list_id, $page_size, $page_num, $is_subscribed, $is_pending_age21_verification, $is_archive_included, $is_pending_reconfirmation);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OptInListsApi->fetchOptInListSubscribersByPage: ', $e->getMessage(), PHP_EOL;
@@ -699,6 +704,7 @@ try {
 | **is_subscribed** | **bool**|  | [optional] |
 | **is_pending_age21_verification** | **bool**|  | [optional] |
 | **is_archive_included** | **bool**|  | [optional] |
+| **is_pending_reconfirmation** | **bool**|  | [optional] |
 
 ### Return type
 
