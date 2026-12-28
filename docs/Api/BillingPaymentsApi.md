@@ -17,7 +17,7 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 | [**fetchSubscription()**](BillingPaymentsApi.md#fetchSubscription) | **GET** /v2/billing/subscription | Get subscription |
 | [**fetchUsageSummary()**](BillingPaymentsApi.md#fetchUsageSummary) | **GET** /v2/billing/summary | Get usage summary |
 | [**keepPlan()**](BillingPaymentsApi.md#keepPlan) | **POST** /billing/plan/keep | Keep the current plan |
-| [**runFinancingSoftPull()**](BillingPaymentsApi.md#runFinancingSoftPull) | **POST** /v2/billing/financing/soft-pull | Run a consumer-authorized financing soft credit inquiry (LeadFi, tri-bureau) Consumer-initiated FCRA permissible purpose: the authenticated user explicitly authorizes the check (disclosure text is submitted verbatim and persisted as evidence). The consent IP is captured server-side from the request; the inquiry is refused when it cannot be captured. Fails fast until LeadFi credentials are provisioned (go-live gated on counsel sign-off). |
+| [**runFinancingSoftPull()**](BillingPaymentsApi.md#runFinancingSoftPull) | **POST** /v2/billing/financing/soft-pull | Run a consumer-authorized financing soft credit inquiry (LeadFi, tri-bureau) |
 | [**savePaymentMethod()**](BillingPaymentsApi.md#savePaymentMethod) | **PUT** /v2/billing/paymentMethod | Save payment method |
 | [**setDefaultPaymentMethod()**](BillingPaymentsApi.md#setDefaultPaymentMethod) | **POST** /v2/billing/paymentMethod/default | Set payment method as default |
 | [**setIndustry()**](BillingPaymentsApi.md#setIndustry) | **PUT** /v2/billing/industry | Set merchant&#39;s industry |
@@ -786,7 +786,9 @@ This endpoint does not need any parameter.
 runFinancingSoftPull($wt_financing_soft_pull_request): \OpenAPI\Client\Model\WTFinancingSoftPullResponse
 ```
 
-Run a consumer-authorized financing soft credit inquiry (LeadFi, tri-bureau) Consumer-initiated FCRA permissible purpose: the authenticated user explicitly authorizes the check (disclosure text is submitted verbatim and persisted as evidence). The consent IP is captured server-side from the request; the inquiry is refused when it cannot be captured. Fails fast until LeadFi credentials are provisioned (go-live gated on counsel sign-off).
+Run a consumer-authorized financing soft credit inquiry (LeadFi, tri-bureau)
+
+Consumer-initiated FCRA permissible purpose: the authenticated user explicitly authorizes the check (disclosure text is submitted verbatim and persisted as evidence). The consent IP is captured server-side from the request; the inquiry is refused when it cannot be captured. Fails fast until LeadFi credentials are provisioned (go-live gated on counsel sign-off).
 
 ### Example
 

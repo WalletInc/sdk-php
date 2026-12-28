@@ -4,7 +4,7 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**fetchGoogleWalletSubscriberActivity()**](GoogleWalletSubscribersApi.md#fetchGoogleWalletSubscriberActivity) | **GET** /google/wallet/pass/subscriber/activity/{subscriptionID} | Get subscriber activity Scoped to the caller&#39;s merchant: the subscription must belong to them (tightening the Apple sibling, which does not re-check ownership on this route). |
+| [**fetchGoogleWalletSubscriberActivity()**](GoogleWalletSubscribersApi.md#fetchGoogleWalletSubscriberActivity) | **GET** /google/wallet/pass/subscriber/activity/{subscriptionID} | Get subscriber activity |
 | [**fetchGoogleWalletSubscribers()**](GoogleWalletSubscribersApi.md#fetchGoogleWalletSubscribers) | **GET** /google/wallet/pass/subscribers/all | Get all subscribers |
 
 
@@ -14,7 +14,9 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 fetchGoogleWalletSubscriberActivity($subscription_id): mixed[]
 ```
 
-Get subscriber activity Scoped to the caller's merchant: the subscription must belong to them (tightening the Apple sibling, which does not re-check ownership on this route).
+Get subscriber activity
+
+Scoped to the caller's merchant: the subscription must belong to them (tightening the Apple sibling, which does not re-check ownership on this route).
 
 ### Example
 

@@ -4,13 +4,13 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**claimGift()**](GiftCardsApi.md#claimGift) | **POST** /giftcards/{giftID}/claim | Claim a gifted card or certificate Claims a gift into the recipient&#39;s wallet (guest-to-guest). For a certificate with the gift-redemption requirement, the claimer must be someone other than the purchaser. |
-| [**createCertificateDeal()**](GiftCardsApi.md#createCertificateDeal) | **POST** /giftcards/deals | Create a gift-certificate deal (draft) Creates the discounted \&quot;deal\&quot; template (product/service entitlement, retail + sale price, quantity, validity) as a DRAFT. It is not purchasable until published. Authoring a draft does not require Stripe Connect. |
+| [**claimGift()**](GiftCardsApi.md#claimGift) | **POST** /giftcards/{giftID}/claim | Claim a gifted card or certificate |
+| [**createCertificateDeal()**](GiftCardsApi.md#createCertificateDeal) | **POST** /giftcards/deals | Create a gift-certificate deal (draft) |
 | [**fetchCertificateDeal()**](GiftCardsApi.md#fetchCertificateDeal) | **GET** /giftcards/deals/{dealID} | Fetch a certificate deal by id |
 | [**fetchGift()**](GiftCardsApi.md#fetchGift) | **GET** /giftcards/{giftID} | Fetch a gift card or certificate by id |
-| [**publishCertificateDeal()**](GiftCardsApi.md#publishCertificateDeal) | **POST** /giftcards/deals/{dealID}/publish | Publish a certificate deal (put it on sale) Flips a draft deal live so guests can buy certificates from it. Requires the merchant&#39;s Stripe Connect account to be active (charges enabled), since a purchase is a direct charge to that account. |
-| [**purchaseCertificateFromDeal()**](GiftCardsApi.md#purchaseCertificateFromDeal) | **POST** /giftcards/deals/{dealID}/purchase | Purchase a certificate from a deal Runs the (mock) Connect direct charge of the deal&#39;s discounted sale price to the merchant, then mints a single-use certificate from the deal. Optionally gifts it to a recipient. |
-| [**purchaseGiftCard()**](GiftCardsApi.md#purchaseGiftCard) | **POST** /giftcards/purchase | Purchase a gift card Runs the (mock) Connect direct charge to the merchant, then issues a funded, reloadable gift card. Optionally gifts it to a recipient. Requires the merchant&#39;s Stripe Connect account to be active (charges enabled). |
+| [**publishCertificateDeal()**](GiftCardsApi.md#publishCertificateDeal) | **POST** /giftcards/deals/{dealID}/publish | Publish a certificate deal (put it on sale) |
+| [**purchaseCertificateFromDeal()**](GiftCardsApi.md#purchaseCertificateFromDeal) | **POST** /giftcards/deals/{dealID}/purchase | Purchase a certificate from a deal |
+| [**purchaseGiftCard()**](GiftCardsApi.md#purchaseGiftCard) | **POST** /giftcards/purchase | Purchase a gift card |
 
 
 ## `claimGift()`
@@ -19,7 +19,9 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 claimGift($gift_id, $wt_gift_claim_request): mixed
 ```
 
-Claim a gifted card or certificate Claims a gift into the recipient's wallet (guest-to-guest). For a certificate with the gift-redemption requirement, the claimer must be someone other than the purchaser.
+Claim a gifted card or certificate
+
+Claims a gift into the recipient's wallet (guest-to-guest). For a certificate with the gift-redemption requirement, the claimer must be someone other than the purchaser.
 
 ### Example
 
@@ -81,7 +83,9 @@ try {
 createCertificateDeal($wt_certificate_deal_create_request): mixed
 ```
 
-Create a gift-certificate deal (draft) Creates the discounted \"deal\" template (product/service entitlement, retail + sale price, quantity, validity) as a DRAFT. It is not purchasable until published. Authoring a draft does not require Stripe Connect.
+Create a gift-certificate deal (draft)
+
+Creates the discounted \"deal\" template (product/service entitlement, retail + sale price, quantity, validity) as a DRAFT. It is not purchasable until published. Authoring a draft does not require Stripe Connect.
 
 ### Example
 
@@ -261,7 +265,9 @@ try {
 publishCertificateDeal($deal_id): mixed
 ```
 
-Publish a certificate deal (put it on sale) Flips a draft deal live so guests can buy certificates from it. Requires the merchant's Stripe Connect account to be active (charges enabled), since a purchase is a direct charge to that account.
+Publish a certificate deal (put it on sale)
+
+Flips a draft deal live so guests can buy certificates from it. Requires the merchant's Stripe Connect account to be active (charges enabled), since a purchase is a direct charge to that account.
 
 ### Example
 
@@ -321,7 +327,9 @@ try {
 purchaseCertificateFromDeal($deal_id, $wt_certificate_purchase_request): mixed
 ```
 
-Purchase a certificate from a deal Runs the (mock) Connect direct charge of the deal's discounted sale price to the merchant, then mints a single-use certificate from the deal. Optionally gifts it to a recipient.
+Purchase a certificate from a deal
+
+Runs the (mock) Connect direct charge of the deal's discounted sale price to the merchant, then mints a single-use certificate from the deal. Optionally gifts it to a recipient.
 
 ### Example
 
@@ -383,7 +391,9 @@ try {
 purchaseGiftCard($wt_gift_card_purchase_request): mixed
 ```
 
-Purchase a gift card Runs the (mock) Connect direct charge to the merchant, then issues a funded, reloadable gift card. Optionally gifts it to a recipient. Requires the merchant's Stripe Connect account to be active (charges enabled).
+Purchase a gift card
+
+Runs the (mock) Connect direct charge to the merchant, then issues a funded, reloadable gift card. Optionally gifts it to a recipient. Requires the merchant's Stripe Connect account to be active (charges enabled).
 
 ### Example
 

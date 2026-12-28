@@ -6,7 +6,7 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 | ------------- | ------------- | ------------- |
 | [**fetchActiveVouchers()**](CustomerApi.md#fetchActiveVouchers) | **GET** /v2/customer/vouchers/active | Get active static vouchers |
 | [**fetchAllVouchers()**](CustomerApi.md#fetchAllVouchers) | **GET** /v2/customer/vouchers/all | Get all static vouchers |
-| [**fetchCustomerByChatIdentity()**](CustomerApi.md#fetchCustomerByChatIdentity) | **GET** /customer/chatIdentity/{chatUserID} | Resolve a chat identity to its customer Resolves an opaque chatUserID (a CustomerChatIdentity id) to the same customer payload that POST /v2/customer/search/phoneNumber returns, scoped to the operator&#39;s own merchant. The guest phone number is resolved server-side and never travels to the chat processor. |
+| [**fetchCustomerByChatIdentity()**](CustomerApi.md#fetchCustomerByChatIdentity) | **GET** /customer/chatIdentity/{chatUserID} | Resolve a chat identity to its customer |
 | [**fetchExpiredVouchers()**](CustomerApi.md#fetchExpiredVouchers) | **GET** /v2/customer/vouchers/expired | Get expired static vouchers |
 | [**fetchRedeemedVouchers()**](CustomerApi.md#fetchRedeemedVouchers) | **GET** /v2/customer/vouchers/redeemed | Get redeemed static vouchers |
 | [**fetchRefundedVouchers()**](CustomerApi.md#fetchRefundedVouchers) | **GET** /v2/customer/vouchers/refunded | Get refunded static vouchers |
@@ -146,7 +146,9 @@ try {
 fetchCustomerByChatIdentity($chat_user_id, $identity_only): mixed
 ```
 
-Resolve a chat identity to its customer Resolves an opaque chatUserID (a CustomerChatIdentity id) to the same customer payload that POST /v2/customer/search/phoneNumber returns, scoped to the operator's own merchant. The guest phone number is resolved server-side and never travels to the chat processor.
+Resolve a chat identity to its customer
+
+Resolves an opaque chatUserID (a CustomerChatIdentity id) to the same customer payload that POST /v2/customer/search/phoneNumber returns, scoped to the operator's own merchant. The guest phone number is resolved server-side and never travels to the chat processor.
 
 ### Example
 

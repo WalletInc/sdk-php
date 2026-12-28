@@ -6,15 +6,15 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 | ------------- | ------------- | ------------- |
 | [**archiveAdvertisementCredit()**](PrizesApi.md#archiveAdvertisementCredit) | **DELETE** /v2/payment/advertisementCredit/{id} | Archive Prize |
 | [**createAdvertisementCredit()**](PrizesApi.md#createAdvertisementCredit) | **POST** /v2/payment/advertisementCredit | Create Prize |
-| [**createPrizePromotion()**](PrizesApi.md#createPrizePromotion) | **POST** /v2/prizePromotions | Create a prize-game promotion Creates one instant-win promotion for the authenticated merchant. Every play wins one of its items, picked by the item odds (which add up to 100%). Guardrails enforced: purchase-independent trigger only; items are claimable things, never cash, credit, gift cards or restricted products; a prize pool over $500 needs the registration attestation, and over $5,000 Florida and New York registration or exclusion; minimum age 18; and one live promotion per game type. |
+| [**createPrizePromotion()**](PrizesApi.md#createPrizePromotion) | **POST** /v2/prizePromotions | Create a prize-game promotion |
 | [**fetchAdvertisementCreditById()**](PrizesApi.md#fetchAdvertisementCreditById) | **GET** /v2/payment/advertisementCredit/{id} | Get Prize |
 | [**fetchAdvertisementCreditScans()**](PrizesApi.md#fetchAdvertisementCreditScans) | **GET** /v2/payment/advertisementCredit/scans/{id} | Get Prizes awarded |
 | [**fetchAllAdvertisementCredits()**](PrizesApi.md#fetchAllAdvertisementCredits) | **GET** /v2/payment/advertisementCredit/all | Get all Prizes |
-| [**fetchPrizeItemRules()**](PrizesApi.md#fetchPrizeItemRules) | **GET** /prizePromotions/itemRules | The rules a prize-game item must meet The label length limit, the claim-terms length limit, and the word lists a label may not use: words that read as cash or credit, and words naming alcohol, tobacco, vaping or cannabis products. Every create is checked against the same rules. |
+| [**fetchPrizeItemRules()**](PrizesApi.md#fetchPrizeItemRules) | **GET** /prizePromotions/itemRules | The rules a prize-game item must meet |
 | [**fetchPrizePromotions()**](PrizesApi.md#fetchPrizePromotions) | **GET** /v2/prizePromotions/all | List the merchant&#39;s prize-game promotions |
 | [**restoreAdvertisementCredit()**](PrizesApi.md#restoreAdvertisementCredit) | **PATCH** /v2/payment/advertisementCredit/{id} | Restore Prize |
 | [**updateAdvertisementCredit()**](PrizesApi.md#updateAdvertisementCredit) | **PUT** /v2/payment/advertisementCredit/{id} | Update Prize |
-| [**updatePrizePromotion()**](PrizesApi.md#updatePrizePromotion) | **PUT** /v2/prizePromotions/{promotionID} | Update a prize-game promotion Deactivate a promotion, bring its end date forward, or rename it. A rename changes only the title, is recorded with who made it and when, and moves the Official Rules \&quot;last updated\&quot; date. |
+| [**updatePrizePromotion()**](PrizesApi.md#updatePrizePromotion) | **PUT** /v2/prizePromotions/{promotionID} | Update a prize-game promotion |
 
 
 ## `archiveAdvertisementCredit()`
@@ -143,7 +143,9 @@ try {
 createPrizePromotion($wt_prize_promotion_create_params): \OpenAPI\Client\Model\WTPrizePromotion
 ```
 
-Create a prize-game promotion Creates one instant-win promotion for the authenticated merchant. Every play wins one of its items, picked by the item odds (which add up to 100%). Guardrails enforced: purchase-independent trigger only; items are claimable things, never cash, credit, gift cards or restricted products; a prize pool over $500 needs the registration attestation, and over $5,000 Florida and New York registration or exclusion; minimum age 18; and one live promotion per game type.
+Create a prize-game promotion
+
+Creates one instant-win promotion for the authenticated merchant. Every play wins one of its items, picked by the item odds (which add up to 100%). Guardrails enforced: purchase-independent trigger only; items are claimable things, never cash, credit, gift cards or restricted products; a prize pool over $500 needs the registration attestation, and over $5,000 Florida and New York registration or exclusion; minimum age 18; and one live promotion per game type.
 
 ### Example
 
@@ -383,7 +385,9 @@ try {
 fetchPrizeItemRules(): \OpenAPI\Client\Model\WTPrizeItemRules
 ```
 
-The rules a prize-game item must meet The label length limit, the claim-terms length limit, and the word lists a label may not use: words that read as cash or credit, and words naming alcohol, tobacco, vaping or cannabis products. Every create is checked against the same rules.
+The rules a prize-game item must meet
+
+The label length limit, the claim-terms length limit, and the word lists a label may not use: words that read as cash or credit, and words naming alcohol, tobacco, vaping or cannabis products. Every create is checked against the same rules.
 
 ### Example
 
@@ -619,7 +623,9 @@ try {
 updatePrizePromotion($promotion_id, $wt_prize_promotion_update_params): \OpenAPI\Client\Model\WTPrizePromotion
 ```
 
-Update a prize-game promotion Deactivate a promotion, bring its end date forward, or rename it. A rename changes only the title, is recorded with who made it and when, and moves the Official Rules \"last updated\" date.
+Update a prize-game promotion
+
+Deactivate a promotion, bring its end date forward, or rename it. A rename changes only the title, is recorded with who made it and when, and moves the Official Rules \"last updated\" date.
 
 ### Example
 

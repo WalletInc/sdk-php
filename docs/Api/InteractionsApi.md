@@ -19,13 +19,13 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 | [**fetchGuestAvailableCredit()**](InteractionsApi.md#fetchGuestAvailableCredit) | **POST** /wallet/payments/availableCredit | The guest&#39;s store credit available at checkout (KAN-1575) |
 | [**fetchGuestOrder()**](InteractionsApi.md#fetchGuestOrder) | **GET** /wallet/payments/order/{id} | Fetch a guest order receipt (KAN-802) |
 | [**fetchMemberInformation()**](InteractionsApi.md#fetchMemberInformation) | **GET** /wallet/member | Get member information |
-| [**fetchPrizeGameStates()**](InteractionsApi.md#fetchPrizeGameStates) | **GET** /wallet/prizeGame/states | Check the state of prize games a guest&#39;s device remembers Whether each game is upcoming, running or ended, so the wallet home can drop a card for a game the merchant ended early. Takes up to 10 \&quot;PP\&quot; game ids, comma-separated; anything else is ignored. A game that no longer exists reads as \&quot;ended\&quot;. This is a status check: it records no page view. |
+| [**fetchPrizeGameStates()**](InteractionsApi.md#fetchPrizeGameStates) | **GET** /wallet/prizeGame/states | Check the state of prize games a guest&#39;s device remembers |
 | [**fetchStaticVoucherWithVoucherID()**](InteractionsApi.md#fetchStaticVoucherWithVoucherID) | **GET** /wallet/staticVoucher/{voucherID} | Get static voucher |
 | [**fetchWalletPageWithToken()**](InteractionsApi.md#fetchWalletPageWithToken) | **POST** /wallet/page/token | Get page (token-scoped) |
 | [**fetchWalletPaymentObjectsWithToken()**](InteractionsApi.md#fetchWalletPaymentObjectsWithToken) | **POST** /wallet/paymentObject/token | Get payment objects (token-scoped) |
 | [**findByVanityHandle()**](InteractionsApi.md#findByVanityHandle) | **GET** /wallet/vanityHandle/{handle} | Get vanity handle |
 | [**identifyItem()**](InteractionsApi.md#identifyItem) | **GET** /wallet/item/identify/{itemID} | Identify item |
-| [**playPrizeGame()**](InteractionsApi.md#playPrizeGame) | **POST** /wallet/prizeGame/play | Play a prize game Server-authoritative instant-win play (KAN-307): the server decides win/lose and the prize with a crypto-grade RNG, enforces the per-guest play limit and prize inventory, records the audited play with its odds snapshot, and on a win issues the prize into the guest&#39;s My Prizes via the existing Prize (Advertisement Credit) scan path. Requires the OTP-verified phone token; carries NO payment surface of any kind (plays are always free). |
+| [**playPrizeGame()**](InteractionsApi.md#playPrizeGame) | **POST** /wallet/prizeGame/play | Play a prize game |
 | [**priceGuestCart()**](InteractionsApi.md#priceGuestCart) | **POST** /wallet/cart/price | Price a guest&#39;s cart |
 | [**releaseGuestCheckout()**](InteractionsApi.md#releaseGuestCheckout) | **POST** /wallet/payments/releaseCheckout | Close an unpaid guest checkout (KAN-1575) |
 | [**requestMerchantURLRedirect()**](InteractionsApi.md#requestMerchantURLRedirect) | **POST** /wallet/merchantURL/{itemID} | Request Merchant URL |
@@ -863,7 +863,9 @@ try {
 fetchPrizeGameStates($ids): \OpenAPI\Client\Model\WTPrizeGameStateEntry[]
 ```
 
-Check the state of prize games a guest's device remembers Whether each game is upcoming, running or ended, so the wallet home can drop a card for a game the merchant ended early. Takes up to 10 \"PP\" game ids, comma-separated; anything else is ignored. A game that no longer exists reads as \"ended\". This is a status check: it records no page view.
+Check the state of prize games a guest's device remembers
+
+Whether each game is upcoming, running or ended, so the wallet home can drop a card for a game the merchant ended early. Takes up to 10 \"PP\" game ids, comma-separated; anything else is ignored. A game that no longer exists reads as \"ended\". This is a status check: it records no page view.
 
 ### Example
 
@@ -1195,7 +1197,9 @@ No authorization required
 playPrizeGame($wt_prize_game_play_request): \OpenAPI\Client\Model\WTPrizeGamePlayResult
 ```
 
-Play a prize game Server-authoritative instant-win play (KAN-307): the server decides win/lose and the prize with a crypto-grade RNG, enforces the per-guest play limit and prize inventory, records the audited play with its odds snapshot, and on a win issues the prize into the guest's My Prizes via the existing Prize (Advertisement Credit) scan path. Requires the OTP-verified phone token; carries NO payment surface of any kind (plays are always free).
+Play a prize game
+
+Server-authoritative instant-win play (KAN-307): the server decides win/lose and the prize with a crypto-grade RNG, enforces the per-guest play limit and prize inventory, records the audited play with its odds snapshot, and on a win issues the prize into the guest's My Prizes via the existing Prize (Advertisement Credit) scan path. Requires the OTP-verified phone token; carries NO payment surface of any kind (plays are always free).
 
 ### Example
 

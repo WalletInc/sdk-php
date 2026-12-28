@@ -13,8 +13,8 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 | [**fetchAllPerformances()**](PerformancesApi.md#fetchAllPerformances) | **GET** /v2/performances/all | Get all Performances |
 | [**fetchPerformance()**](PerformancesApi.md#fetchPerformance) | **GET** /v2/performances/{id} | Get Performance |
 | [**fetchPerformanceTicketsPage()**](PerformancesApi.md#fetchPerformanceTicketsPage) | **GET** /v2/performances/tickets/page/{performanceID} | Get Performance&#39;s Tickets |
-| [**fetchTicketReachStatsAll()**](PerformancesApi.md#fetchTicketReachStatsAll) | **GET** /v2/performances/reach/all | Ticket reach funnel across all of the merchant&#39;s performances Merchant-wide ticket lifecycle funnel (Issued -&gt; Claimed -&gt; Redeemed) with seats and comp/paid splits, for the Dashboard Customer tab and the View Analytics &gt; Customers &gt; Tickets page. Cohort is keyed on issue date: the optional startDate/endDate filter tickets by when they were issued (createdAt), and the later stages count how far those tickets got, regardless of when. |
-| [**fetchTicketReachStatsForPerformance()**](PerformancesApi.md#fetchTicketReachStatsForPerformance) | **GET** /v2/performances/{id}/reach | Ticket reach funnel for a single performance Per-performance ticket lifecycle funnel (Issued -&gt; Claimed -&gt; Redeemed) with seats and comp/paid splits, for the /tickets \&quot;Show Analytics\&quot; slide-open. Optional startDate/endDate key the cohort on issue date (createdAt); omit them for the performance&#39;s all-time funnel. |
+| [**fetchTicketReachStatsAll()**](PerformancesApi.md#fetchTicketReachStatsAll) | **GET** /v2/performances/reach/all | Ticket reach funnel across all of the merchant&#39;s performances |
+| [**fetchTicketReachStatsForPerformance()**](PerformancesApi.md#fetchTicketReachStatsForPerformance) | **GET** /v2/performances/{id}/reach | Ticket reach funnel for a single performance |
 | [**importTickets()**](PerformancesApi.md#importTickets) | **POST** /v2/performances/{id}/tickets/import | Import Performance&#39;s Tickets |
 | [**importTicketsFromFile()**](PerformancesApi.md#importTicketsFromFile) | **POST** /performances/{id}/tickets/import/file | Import an event&#39;s tickets from a file |
 | [**restorePerformance()**](PerformancesApi.md#restorePerformance) | **PATCH** /v2/performances/{id} | Restore Performance |
@@ -584,7 +584,9 @@ try {
 fetchTicketReachStatsAll($start_date, $end_date): \OpenAPI\Client\Model\WTTicketReachStats
 ```
 
-Ticket reach funnel across all of the merchant's performances Merchant-wide ticket lifecycle funnel (Issued -> Claimed -> Redeemed) with seats and comp/paid splits, for the Dashboard Customer tab and the View Analytics > Customers > Tickets page. Cohort is keyed on issue date: the optional startDate/endDate filter tickets by when they were issued (createdAt), and the later stages count how far those tickets got, regardless of when.
+Ticket reach funnel across all of the merchant's performances
+
+Merchant-wide ticket lifecycle funnel (Issued -> Claimed -> Redeemed) with seats and comp/paid splits, for the Dashboard Customer tab and the View Analytics > Customers > Tickets page. Cohort is keyed on issue date: the optional startDate/endDate filter tickets by when they were issued (createdAt), and the later stages count how far those tickets got, regardless of when.
 
 ### Example
 
@@ -646,7 +648,9 @@ try {
 fetchTicketReachStatsForPerformance($id, $start_date, $end_date): \OpenAPI\Client\Model\WTTicketReachStats
 ```
 
-Ticket reach funnel for a single performance Per-performance ticket lifecycle funnel (Issued -> Claimed -> Redeemed) with seats and comp/paid splits, for the /tickets \"Show Analytics\" slide-open. Optional startDate/endDate key the cohort on issue date (createdAt); omit them for the performance's all-time funnel.
+Ticket reach funnel for a single performance
+
+Per-performance ticket lifecycle funnel (Issued -> Claimed -> Redeemed) with seats and comp/paid splits, for the /tickets \"Show Analytics\" slide-open. Optional startDate/endDate key the cohort on issue date (createdAt); omit them for the performance's all-time funnel.
 
 ### Example
 

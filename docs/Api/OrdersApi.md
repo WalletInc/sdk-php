@@ -4,10 +4,10 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**fetchOrder()**](OrdersApi.md#fetchOrder) | **GET** /orders/{orderId} | Fetch one of the authenticated merchant&#39;s orders by id Returns the order with its line items and, for a guest checkout, how it was paid (creditAppliedCents, amountChargedCents). 403-family error if the order belongs to another merchant (ownership is asserted server-side). |
+| [**fetchOrder()**](OrdersApi.md#fetchOrder) | **GET** /orders/{orderId} | Fetch one of the authenticated merchant&#39;s orders by id |
 | [**fetchOrderingSettings()**](OrdersApi.md#fetchOrderingSettings) | **GET** /ordering/settings | Get ordering settings |
-| [**listOrders()**](OrdersApi.md#listOrders) | **GET** /orders | List the authenticated merchant&#39;s orders Newest first, each hydrated with its line items. Read-only receipts/status for Flow B. |
-| [**redactOrderDonorNote()**](OrdersApi.md#redactOrderDonorNote) | **POST** /orders/{orderId}/donor-note/redact | Redact (soft-delete) the donor note on one of the authenticated merchant&#39;s orders KAN-862 takedown path: hides a guest-supplied tip / donation note from every surface. The original text is RETAINED server-side (soft-delete) for a possible exposure / legal review; no \&quot;[redacted]\&quot; placeholder is shown. Idempotent (an order with no note, or an already-redacted note, is a no-op). 403-family error if the order belongs to another merchant (ownership is asserted server-side). |
+| [**listOrders()**](OrdersApi.md#listOrders) | **GET** /orders | List the authenticated merchant&#39;s orders |
+| [**redactOrderDonorNote()**](OrdersApi.md#redactOrderDonorNote) | **POST** /orders/{orderId}/donor-note/redact | Redact (soft-delete) the donor note on one of the authenticated merchant&#39;s orders |
 | [**updateOrderingSettings()**](OrdersApi.md#updateOrderingSettings) | **PUT** /ordering/settings | Update ordering settings |
 
 
@@ -17,7 +17,9 @@ All URIs are relative to https://api.wall.et, except if the operation defines an
 fetchOrder($order_id): \OpenAPI\Client\Model\WTOrder
 ```
 
-Fetch one of the authenticated merchant's orders by id Returns the order with its line items and, for a guest checkout, how it was paid (creditAppliedCents, amountChargedCents). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+Fetch one of the authenticated merchant's orders by id
+
+Returns the order with its line items and, for a guest checkout, how it was paid (creditAppliedCents, amountChargedCents). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
 
 ### Example
 
@@ -134,7 +136,9 @@ This endpoint does not need any parameter.
 listOrders($venue_id): \OpenAPI\Client\Model\WTOrder[]
 ```
 
-List the authenticated merchant's orders Newest first, each hydrated with its line items. Read-only receipts/status for Flow B.
+List the authenticated merchant's orders
+
+Newest first, each hydrated with its line items. Read-only receipts/status for Flow B.
 
 ### Example
 
@@ -194,7 +198,9 @@ try {
 redactOrderDonorNote($order_id): \OpenAPI\Client\Model\WTOrder
 ```
 
-Redact (soft-delete) the donor note on one of the authenticated merchant's orders KAN-862 takedown path: hides a guest-supplied tip / donation note from every surface. The original text is RETAINED server-side (soft-delete) for a possible exposure / legal review; no \"[redacted]\" placeholder is shown. Idempotent (an order with no note, or an already-redacted note, is a no-op). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+Redact (soft-delete) the donor note on one of the authenticated merchant's orders
+
+KAN-862 takedown path: hides a guest-supplied tip / donation note from every surface. The original text is RETAINED server-side (soft-delete) for a possible exposure / legal review; no \"[redacted]\" placeholder is shown. Idempotent (an order with no note, or an already-redacted note, is a no-op). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
 
 ### Example
 
